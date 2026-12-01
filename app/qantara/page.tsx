@@ -64,7 +64,7 @@ export default function QantaraPage() {
   return (
     <>
       <PageHero
-        eyebrow="Coming soon"
+        eyebrow="Applications open"
         title="Qantara, the Palestinian AI Fellowship."
         intro={
           <>
@@ -73,7 +73,7 @@ export default function QantaraPage() {
             <EmpactUsLink href="https://empactus.org.uk" className={`font-semibold text-[#0A0A0A] underline underline-offset-4 ${focusRing}`}>
               EmpactUs
             </EmpactUsLink>{" "}
-            with partners. We are excited about it, and proud to be one of them.
+            with partners. It is live now, and we are proud to be one of its partners.
           </>
         }
         actions={
@@ -81,7 +81,7 @@ export default function QantaraPage() {
             <EmpactUsLink
               className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#0A0A0A] px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-[#262626] ${focusRing}`}
             >
-              Read the full details on EmpactUs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Apply on EmpactUs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </EmpactUsLink>
             <SmartLink
               href="#how-it-works"
