@@ -81,7 +81,9 @@ const nextConfig = {
     return [
       // About and Our story are now one page
       { source: '/about', destination: '/team', permanent: true },
-      { source: '/our-story', destination: '/team', permanent: true },
+      // Old Our story links go to the home page
+      { source: '/our-story', destination: '/', permanent: true },
+      { source: '/our-story/:path*', destination: '/', permanent: true },
       // Addresses feed readers try first
       { source: '/feed.xml', destination: '/rss.xml', permanent: true },
       { source: '/blog/rss.xml', destination: '/rss.xml', permanent: true },
