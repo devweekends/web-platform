@@ -19,11 +19,11 @@ type HeadlineMessage = {
 //   { label: 'Fellowship', text: 'Fellowship 2026 applications are now closed. See what comes next and how to stay involved.', href: '/blog/fellowship-2026-next-steps' }
 const messages: HeadlineMessage[] = [
   {
-    label: 'Coming soon',
-    text: 'Qantara, the Palestinian AI Fellowship, is coming. We are excited to be a partner.',
-    shortText: "Qantara is coming. We're excited!",
+    label: 'Live now',
+    text: 'Qantara, the Palestinian AI Fellowship, is live. Applications are open. We are proud to be a partner.',
+    shortText: 'Qantara is live. Apply now!',
     href: '/qantara',
-    secondary: { label: 'EmpactUs', href: 'https://empactus.org.uk/qantara-the-palestinian-ai-fellowship/' },
+    secondary: { label: 'Apply', href: 'https://empactus.org.uk/qantara-the-palestinian-ai-fellowship/' },
   },
 ]
 
