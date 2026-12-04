@@ -25,12 +25,14 @@ const TALL = {
  */
 const LOGO_SIZES: Record<string, [number, number]> = {
   "/logos/apache-software-foundation.svg": [1000, 525],
+  "/logos/avatar.png": [381, 105],
   "/logos/calo.svg": [169, 96],
   "/logos/cncf.svg": [399, 76],
   "/logos/cyberiad-labs.svg": [76, 76],
   "/logos/empactus.png": [357, 108],
   "/logos/google-summer-of-code.svg": [205, 26],
   "/logos/hoopo.svg": [1292, 288],
+  "/logos/islamic-relief.png": [220, 366],
   "/logos/isource-professionals.png": [181, 108],
   "/logos/linux-foundation.svg": [500, 500],
   "/logos/max.png": [217, 168],

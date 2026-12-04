@@ -175,7 +175,7 @@ export default function QantaraPage() {
         <SectionHeading
           eyebrow="Partners"
           title="Built by a bridge of partners."
-          intro="Seven organizations stand behind Qantara. Each link goes to the partner's own site."
+          intro="Eight organizations stand behind Qantara. Each link goes to the partner's own site."
         />
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           <li data-reveal>

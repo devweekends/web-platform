@@ -298,5 +298,27 @@
     "width": 343,
     "height": 145,
     "notes": "Black logo on transparent. Shown as a single-tone black mark like the other partner logos."
+  },
+  {
+    "name": "Islamic Relief Canada",
+    "slug": "islamic-relief",
+    "website": "https://www.islamicreliefcanada.org/",
+    "file": "islamic-relief.png",
+    "format": "png",
+    "source": "Partner logo from the EmpactUs Qantara page (empactus.org.uk/qantara-the-palestinian-ai-fellowship), background made transparent",
+    "width": 220,
+    "height": 366,
+    "notes": "Tall mark, shown as a single-tone black logo like the other partner logos."
+  },
+  {
+    "name": "Avatar",
+    "slug": "avatar",
+    "website": "https://www.facebook.com/share/19ddiWv76x/",
+    "file": "avatar.png",
+    "format": "png",
+    "source": "Partner logo from the EmpactUs Qantara page (empactus.org.uk/qantara-the-palestinian-ai-fellowship), background made transparent",
+    "width": 381,
+    "height": 105,
+    "notes": "Wordmark, shown as a single-tone black logo. The link is the Facebook page EmpactUs uses for Avatar."
   }
 ]

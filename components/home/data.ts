@@ -343,8 +343,9 @@ export const qantaraPartners: Org[] = [
   { name: "Ruhcare", href: "https://www.ruhcare.com", logo: "/logos/ruhcare.png" },
   { name: "Hoopo", href: "https://www.gohoopo.com", logo: "/logos/hoopo.svg" },
   { name: "The CollectV", href: "https://www.thecollectv.ca", logo: "/logos/the-collectv.png" },
-  { name: "MAX", href: "https://onemax.org", logo: "/logos/max.png", tall: true },
   { name: "iSource Professionals", href: "https://isourceprofessionals.com", logo: "/logos/isource-professionals.png" },
+  { name: "Islamic Relief Canada", href: "https://www.islamicreliefcanada.org", logo: "/logos/islamic-relief.png", tall: true },
+  { name: "Avatar", href: "https://www.facebook.com/share/19ddiWv76x/", logo: "/logos/avatar.png" },
 ]
 
 export const partnerCards = [
