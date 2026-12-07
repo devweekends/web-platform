@@ -80,6 +80,13 @@ export default async function BlogPost({
   const { data, content } = matter(fileContent);
   const date = formatDate(data.date instanceof Date ? data.date.toISOString() : data.date);
 
+  // An optional button from the post's front matter, shown under the title and
+  // again after the text. Markdown cannot make a button, and an announcement needs one.
+  const cta =
+    typeof data.cta?.label === "string" && /^(https:\/\/|\/)/.test(String(data.cta?.href ?? ""))
+      ? { label: data.cta.label as string, href: data.cta.href as string }
+      : null;
+
   const fit: "cover" | "contain" =
     data.imageFit ?? (slug === "gsoc" ? "contain" : "cover");
 
@@ -113,6 +120,11 @@ export default async function BlogPost({
             {data.title}
           </h1>
           {date && <p className="mt-6 text-[14px] text-[#5C5C5C]">{date}</p>}
+          {cta && (
+            <div className="mt-8">
+              <Button href={cta.href}>{cta.label}</Button>
+            </div>
+          )}
         </header>
 
         {/* COVER IMAGE */}
@@ -136,6 +148,12 @@ export default async function BlogPost({
         <article className="mt-12">
           <ArticleBody content={content} optimizeImages />
         </article>
+
+        {cta && (
+          <div className="mx-auto mt-10 max-w-[720px]">
+            <Button href={cta.href}>{cta.label}</Button>
+          </div>
+        )}
 
         {/* FOOTER */}
         <div className="mx-auto mt-16 max-w-[720px] border-t border-[#E6E6E6] pt-6">
