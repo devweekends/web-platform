@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 
 type HeadlineMessage = {
@@ -11,6 +11,8 @@ type HeadlineMessage = {
   shortText?: string
   /** A second link beside the message, for example the partner's own page */
   secondary?: { label: string; href: string }
+  /** The bar's colour while this message shows. Dev Weekends' own news is black; a partner can bring its colour. */
+  tone?: 'dark' | 'qantara'
 }
 
 // Add an entry here to show a banner. Leave the array empty to hide the bar.
@@ -24,19 +26,23 @@ const messages: HeadlineMessage[] = [
     shortText: 'Qantara is live. Apply now!',
     href: '/qantara',
     secondary: { label: 'Apply', href: 'https://empactus.org.uk/qantara-the-palestinian-ai-fellowship/' },
+    tone: 'qantara',
   },
 ]
+
+/** Seconds a message stays before the next one slides in */
+const ROTATE_EVERY_MS = 6000
 
 /** One banner message: the main link, and an optional second link beside it */
 function Row({ message, animation }: { message: HeadlineMessage; animation: string }) {
   return (
     <div
-      className="absolute inset-x-4 flex items-center justify-center gap-3"
+      className="dw-headline-row absolute inset-x-4 flex items-center justify-center gap-3"
       style={{ animation: `${animation} 650ms ease-out both` }}
     >
       <Link href={message.href} className="flex items-center justify-center gap-2">
         <span
-          className={`whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 uppercase text-[10px] sm:text-[11px] font-bold tracking-[0.16em] text-[#0A4A1D] shadow-sm ${message.secondary ? 'hidden sm:inline-block' : ''}`}
+          className={`whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 uppercase text-[10px] sm:text-[11px] font-bold tracking-[0.16em] shadow-sm ${message.tone === 'qantara' ? 'text-[#0A4A1D]' : 'text-[#0A0A0A]'} ${message.secondary ? 'hidden sm:inline-block' : ''}`}
         >
           {message.label}
         </span>
@@ -60,37 +66,52 @@ function Row({ message, animation }: { message: HeadlineMessage; animation: stri
 export function HeadlineBar() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [leavingIndex, setLeavingIndex] = useState<number | null>(null)
-  const [slideDirection, setSlideDirection] = useState<1 | -1>(1)
+  // While someone is pointing at the bar or has a link in it focused, it stays put
+  const paused = useRef(false)
 
   useEffect(() => {
     if (messages.length < 2) return
+    let settle = 0
     const interval = window.setInterval(() => {
+      if (paused.current || document.hidden) return
       setActiveIndex((current) => {
-        const nextIndex = (current + 1) % messages.length
         setLeavingIndex(current)
-        setSlideDirection(current === 0 ? 1 : -1)
-
-        window.setTimeout(() => {
-          setLeavingIndex(null)
-        }, 650)
-
-        return nextIndex
+        return (current + 1) % messages.length
       })
-    }, 5000)
+      window.clearTimeout(settle)
+      settle = window.setTimeout(() => setLeavingIndex(null), 650)
+    }, ROTATE_EVERY_MS)
 
-    return () => window.clearInterval(interval)
+    return () => {
+      window.clearInterval(interval)
+      window.clearTimeout(settle)
+    }
   }, [])
 
   if (messages.length === 0) return null
 
   const activeMessage = messages[activeIndex]
   const leavingMessage = leavingIndex !== null ? messages[leavingIndex] : null
-  const enteringAnimation = slideDirection === 1 ? 'headlineEnterFromLeft' : 'headlineEnterFromRight'
-  const leavingAnimation = slideDirection === 1 ? 'headlineExitToRight' : 'headlineExitToLeft'
+  // Every message arrives from the right and leaves to the left, like a ticker
+  const enteringAnimation = 'headlineEnterFromRight'
+  const leavingAnimation = 'headlineExitToLeft'
 
   return (
-    <div className="w-full border-b border-white/20 bg-[linear-gradient(135deg,#0a4a1d_0%,#007622_100%)] text-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      className="relative w-full border-b border-white/20 bg-[#0A0A0A] text-white"
+      onMouseEnter={() => (paused.current = true)}
+      onMouseLeave={() => (paused.current = false)}
+      onFocus={() => (paused.current = true)}
+      onBlur={() => (paused.current = false)}
+    >
+      {/* The bar is black. A partner's colour fades in over it while that partner's message shows. */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 bg-[linear-gradient(135deg,#0a4a1d_0%,#007622_100%)] transition-opacity duration-500 ${
+          activeMessage.tone === 'qantara' ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+      <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative flex min-h-10 items-center justify-center overflow-hidden py-2 text-center text-[11px] sm:text-sm font-semibold tracking-wide">
           {leavingMessage && (
             <Row key={`leaving-${leavingIndex}`} message={leavingMessage} animation={leavingAnimation} />
@@ -100,6 +121,13 @@ export function HeadlineBar() {
         </div>
       </div>
       <style jsx global>{`
+        /* No sliding for visitors who ask for less motion: the message just changes */
+        @media (prefers-reduced-motion: reduce) {
+          .dw-headline-row {
+            animation: none !important;
+          }
+        }
+
         @keyframes headlineEnterFromLeft {
           from {
             transform: translateX(-120%);
