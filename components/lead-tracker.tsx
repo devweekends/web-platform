@@ -30,6 +30,7 @@ function communityPlatform(url: URL): string | undefined {
 
 /** Where on the page the link sits: header, footer, or the id of its section */
 function placementOf(link: HTMLAnchorElement): string {
+  if (link.closest(".dw-headline-row")) return "banner"
   if (link.closest("header")) return "header"
   if (link.closest("footer")) return "footer"
   return link.closest("section[id], [role='dialog'], nav[aria-label]")?.id || "page"
