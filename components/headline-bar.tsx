@@ -15,6 +15,9 @@ type HeadlineMessage = {
   tone?: 'dark' | 'qantara'
 }
 
+/** Where the application form for mentorship and EdoraX early access lives */
+const APPLY_URL = 'https://app.pathment.me/w/devweekends/apply/la5lIlV1A8Q9'
+
 // Add an entry here to show a banner. Leave the array empty to hide the bar.
 // Past entries, for reference:
 //   { label: 'DSOC', text: 'DSOC 2026 applications are open now. Start your open source journey today.', href: '/dsoc' }
@@ -27,6 +30,20 @@ const messages: HeadlineMessage[] = [
     href: '/qantara',
     secondary: { label: 'Apply', href: 'https://empactus.org.uk/qantara-the-palestinian-ai-fellowship/' },
     tone: 'qantara',
+  },
+  {
+    label: 'New',
+    text: 'Get early access to EdoraX: guided courses and hands-on labs, free for Dev Weekends learners.',
+    shortText: 'Early access to EdoraX',
+    href: '/blog/edorax-early-access',
+    secondary: { label: 'Apply', href: APPLY_URL },
+  },
+  {
+    label: 'Now open',
+    text: '500 new mentorship seats are open. Apply before all 500 spots are filled.',
+    shortText: '500 mentorship seats are open',
+    href: '/blog/500-mentorship-seats',
+    secondary: { label: 'Apply', href: APPLY_URL },
   },
 ]
 
