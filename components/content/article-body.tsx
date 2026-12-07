@@ -25,7 +25,8 @@ const prose = [
   "[&_ul]:my-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:my-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6",
   "[&_li]:pl-1 [&_li::marker]:text-[#8A8A8A] [&_li>ul]:my-2 [&_li>ol]:my-2",
   // links
-  "[&_a]:font-medium [&_a]:text-[#0A0A0A] [&_a]:underline [&_a]:decoration-[#B8B8B8] [&_a]:underline-offset-4 [&_a]:transition-colors [&_a:hover]:decoration-[#0A0A0A]",
+  // A link shown as a bare address must wrap, or it pushes a phone screen sideways
+  "[&_a]:[overflow-wrap:anywhere] [&_a]:font-medium [&_a]:text-[#0A0A0A] [&_a]:underline [&_a]:decoration-[#B8B8B8] [&_a]:underline-offset-4 [&_a]:transition-colors [&_a:hover]:decoration-[#0A0A0A]",
   "[&_a:focus-visible]:rounded-sm [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-[#0A0A0A]",
   // quotes and rules
   "[&_blockquote]:my-8 [&_blockquote]:rounded-r-[14px] [&_blockquote]:border-l-[3px] [&_blockquote]:border-[#0A0A0A] [&_blockquote]:bg-[#F7F7F7] [&_blockquote]:py-4 [&_blockquote]:pl-6 [&_blockquote]:pr-5 [&_blockquote]:text-[#404040]",
