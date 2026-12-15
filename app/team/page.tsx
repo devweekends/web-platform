@@ -40,7 +40,7 @@ const mentors: TeamMember[] = [
   { name: "Moeez Ahmad", role: "SWE @ Calo", linkedin: "https://www.linkedin.com/in/moeezahmad01/", image: "/m3.png" },
   { name: "Tanzeel Saleem", role: "Founder @ DevNexus", linkedin: "https://www.linkedin.com/in/tanzeel-saleem/", image: "/tanzeel.jpg" },
   { name: "Fiaz Ahmad", role: "Top Rated Plus @ Upwork", linkedin: "https://www.linkedin.com/in/fiazahmad/", image: "/m5.jpeg" },
-  { name: "Muhammad Shehroz", role: "SWE @ Unanime Planet", linkedin: "https://www.linkedin.com/in/muhammad-shehroze", image: "/shehroz.png" },
+  { name: "Muhammad Shehroz", role: "SWE @ Olostep", linkedin: "https://www.linkedin.com/in/muhammad-shehroze", image: "/shehroz.png" },
   { name: "Abu Bakar", role: "SWE @ Salla Ecommerce", linkedin: "https://www.linkedin.com/in/iamaboubakar/", image: "/bakar.png" },
   { name: "Farooq Tahir", role: "Top Rated Plus @ Upwork", linkedin: "https://www.linkedin.com/in/farooqtahir/", image: "/farooq.png" },
 ]
