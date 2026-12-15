@@ -374,7 +374,7 @@ export const voices = [
   { name: "Henry Anomah Yeboah", role: "Fellow", quote: "I gained proficiency in React, Node.js and the MERN stack, and have now solved over 100 DSA problems." },
   { name: "M Salman", role: "GSoC @ FOSSology", quote: "The mentorship, mentors, fellow members, resources and support helped me a lot in cracking GSoC." },
   { name: "Alisha Fatima", role: "Fellow", quote: "Real growth means understanding concepts, applying them by building projects, and moving on to new challenges." },
-  { name: "M Shehroz", role: "Software Engineer @ Unanime Planet", quote: "Thanks to Dev Weekends, I have landed my dream job and am now enjoying it." },
+  { name: "M Shehroz", role: "Software Engineer @ Olostep", quote: "Thanks to Dev Weekends, I have landed my dream job and am now enjoying it." },
   { name: "Saqlain Nawaz", role: "Open source contributor", quote: "From unknown to contributing to the world's most used browser. Open source is the gateway to global opportunities." },
 ]
 
