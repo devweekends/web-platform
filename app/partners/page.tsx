@@ -12,9 +12,6 @@ export const metadata: Metadata = withSocial({
   description: "The organisations and communities helping Dev Weekends create access to meaningful learning opportunities.",
 })
 
-const cyberiadRegistrationUrl =
-  "https://cyberiadlabs.com/partner/ums1e7vdj3w8lm080hzlcr7xujrc0lyh5mvdot"
-
 const olostepLinkedIn = "https://www.linkedin.com/company/olostep/"
 
 const partnerMail = mailto("Partnership with Dev Weekends")
@@ -93,18 +90,6 @@ export default function PartnersPage() {
           </div>
           <Button href={LINKS.linkedin} variant="secondary">
             Get Olostep credits
-          </Button>
-        </div>
-
-        <div className="mt-4 flex flex-col gap-5 rounded-[20px] bg-[#F7F7F7] p-6 md:flex-row md:items-center md:justify-between md:p-7">
-          <div>
-            <p className="text-[17px] font-semibold tracking-[-0.01em]">Free AI course with Cyberiad Labs</p>
-            <p className="mt-1.5 max-w-[56ch] text-[15px] leading-[1.6] text-[#404040]">
-              4 weeks, 16 live sessions, 50 places. Starts 2 November 2026.
-            </p>
-          </div>
-          <Button href={cyberiadRegistrationUrl} variant="secondary">
-            Register through Dev Weekends
           </Button>
         </div>
       </Section>

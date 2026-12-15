@@ -138,7 +138,6 @@ export const partners: Org[] = [
   { name: "EmpactUs", href: "https://empactus.org.uk", logo: "/logos/empactus.png" },
   { name: "MAX Circles", href: "https://onemax.org", logo: "/logos/max.png", tall: true },
   { name: "Hoopo", href: "https://www.gohoopo.com", logo: "/logos/hoopo.svg" },
-  { name: "Cyberiad Labs", href: "https://cyberiadlabs.com", logo: "/logos/cyberiad-labs.svg", iconOnly: true },
   { name: "Edorax", href: "https://www.edorax.com", logo: "/logos/edorax.svg" },
   { name: "Major League Hacking", href: "https://mlh.io", logo: "/logos/mlh.svg", tall: true },
 ]
@@ -163,7 +162,6 @@ export const placesLike: Org[] = [
   { name: "Toptal", href: "https://www.toptal.com", logo: "/logos/toptal.png" },
   { name: "Calo", href: "https://calo.app/en", logo: "/logos/calo.svg", iconOnly: true, tall: true },
   { name: "Salla", href: "https://salla.sa", logo: "/logos/salla.png", iconOnly: true, tall: true },
-  { name: "Unanime Planet", href: null, logo: null },
   { name: "Nectar Social", href: "https://www.nectarsocial.com", logo: "/logos/nectar-social.svg" },
   { name: "Olostep", href: "https://www.olostep.com", logo: "/logos/olostep.svg" },
 ]

@@ -28,7 +28,6 @@ const LOGO_SIZES: Record<string, [number, number]> = {
   "/logos/avatar.png": [381, 105],
   "/logos/calo.svg": [169, 96],
   "/logos/cncf.svg": [399, 76],
-  "/logos/cyberiad-labs.svg": [76, 76],
   "/logos/empactus.png": [357, 108],
   "/logos/google-summer-of-code.svg": [205, 26],
   "/logos/hoopo.svg": [1292, 288],
