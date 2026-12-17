@@ -1,213 +1,285 @@
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
+import Link from "next/link"
+import { Noto_Kufi_Arabic, Space_Grotesk } from "next/font/google"
 
-import { BrandLogo } from "@/components/home/brand-logo"
-import { LINKS, qantaraPartners, qantaraStages } from "@/components/home/data"
-import { LogoMark } from "@/components/home/logo-mark"
-import { SmartLink } from "@/components/home/smart-link"
-import { Card, Eyebrow, PageHero, Panel, Section, SectionHeading } from "@/components/site/page-kit"
+import { LINKS, qantaraPartners } from "@/components/home/data"
+import { CountUp } from "@/components/home/count-up"
+import { QantaraGlobe } from "@/components/qantara/globe"
+import { PayItForward } from "@/components/qantara/pay-it-forward"
+import { SixMonths } from "@/components/qantara/six-months"
 import { withSocial } from "@/lib/seo"
+
+import "./qantara.css"
+
+const display = Space_Grotesk({ subsets: ["latin"], weight: "700", variable: "--q-display", display: "swap" })
+const arabic = Noto_Kufi_Arabic({ subsets: ["arabic"], weight: "700", variable: "--q-arabic", display: "swap" })
 
 export const metadata = withSocial({
   alternates: { canonical: "/qantara" },
   title: "Qantara: The Palestinian AI Fellowship",
   description:
-    "Qantara is a fully funded, six-month AI fellowship for engineers in Gaza, run with EmpactUs and partners. $0 cost, a $300 monthly stipend, a laptop if needed and a virtual career fair. Dev Weekends is proud to be a partner.",
+    "Qantara is a fully funded, six-month AI fellowship for young engineers in Gaza, run by EmpactUs with partners. $0 cost, a $300 monthly stipend, a laptop if needed and a virtual career fair. Dev Weekends mentors the fellows.",
 })
 
+/** The EmpactUs application form */
+const APPLY = "https://empower.empactus.org.uk/join/qantara"
+
 const facts = [
-  { value: "$0", label: "Cost to fellows, ever" },
-  { value: "$300", label: "Monthly stipend" },
+  { value: "$0", label: "Cost to fellows. Nothing to pay, ever." },
+  { value: "$300", label: "Stipend every month of the fellowship", money: true },
   { value: "6 months", label: "Of mentored learning and building" },
-  { value: "Laptop", label: "Provided if a fellow does not have one" },
+  { value: "Laptop", label: "Provided if you do not have one" },
+  { value: "Workspace", label: "With electricity and internet" },
 ]
 
 const whoCanApply = [
   "You live in Gaza, Palestine.",
-  "You can hold a conversation in English.",
   "You are between 18 and 30.",
+  "You can hold a conversation in English.",
   "You are a student or an early-career engineer. Self-taught counts.",
-  "You are willing to pay it forward one day.",
+  "You can commit to the full six months and will help two or three future learners later.",
 ]
 
-const months = [
+const steps = [
+  { title: "Fill in the form on EmpactUs", text: "It takes 30 to 60 minutes. You do not need to be an advanced programmer." },
+  { title: "Short assessments, if shortlisted", text: "Analytical reasoning, a basic technical check and an English readiness check." },
+  { title: "An interview", text: "Or a follow-up conversation, so the team can get to know how you think." },
+  { title: "Start the fellowship", text: "Six months with mentors, a monthly stipend and a project of your own." },
+]
+
+const numbers = [
+  { value: "30,000+", label: "Community members" },
+  { value: "2,100+", label: "Fellows trained" },
+  { value: "30", label: "Countries represented" },
+]
+
+const faqs = [
   {
-    label: "Months 1 to 3",
-    title: "Guided learning",
-    text: "Foundation, structure, then the frontier: from JavaScript, React and Node.js, through cloud and DevOps, to LLMs and AI agents.",
+    q: "What does the fellowship cover?",
+    a: "Training and mentorship are free. Fellows receive a $300 stipend every month, a laptop if they need one and access to a workspace with electricity and internet.",
   },
   {
-    label: "Months 4 to 6",
-    title: "An AI project of your own",
-    text: "Each fellow builds and deploys an individual AI project with a mentor, and keeps writing about what they learn.",
+    q: "Who runs applications?",
+    a: "EmpactUs. Apply on the EmpactUs form, and send questions about eligibility or selection to them. Dev Weekends provides the mentors and the learning.",
   },
   {
-    label: "Month 6",
-    title: "Ready for the world",
-    text: "Interview preparation, a reviewed CV and LinkedIn profile, and applications, then a virtual career fair where employers meet the graduates.",
+    q: "How are fellows selected?",
+    a: "EmpactUs may invite shortlisted applicants to analytical reasoning, technical and English assessments, and then to an interview or follow-up conversation.",
+  },
+  {
+    q: "Do I have to pay anything back?",
+    a: "No. Paying it forward means sharing your time and skills when you can, for example by helping a new learner debug a project or running a practice interview.",
+  },
+  {
+    q: "Does Qantara guarantee a job?",
+    a: "No. The fellowship helps you build a portfolio, practice interviews and meet employers at the virtual career fair. Each employer makes its own hiring decisions.",
   },
 ]
 
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
-
-/** Link to EmpactUs. A plain anchor on purpose: it opens a new tab and keeps the referrer for EmpactUs. */
-function EmpactUsLink({ href = LINKS.qantara, className, children }: { href?: string; className: string; children: React.ReactNode }) {
+function Arrow() {
   return (
-    <a href={href} target="_blank" rel="noopener" className={className}>
-      {children}
-    </a>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  )
+}
+
+function Check() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  )
+}
+
+/** One copy of the partner logos. The belt shows two so it can loop without a gap. */
+function PartnerLogos({ hidden }: { hidden?: boolean }) {
+  const all = [
+    { name: "Dev Weekends", href: "/", logo: "/brand/dw-wordmark-black.png", className: "q-dw" },
+    ...qantaraPartners.map((p) => ({
+      name: p.name,
+      href: p.href ?? "#",
+      logo: p.logo as string,
+      className: p.logo?.endsWith("hoopo.svg") ? "q-hoopo" : p.tall ? "q-tall" : "",
+    })),
+  ]
+  return (
+    <ul className="q-logos" aria-hidden={hidden || undefined}>
+      {all.map((p) => (
+        <li key={p.name}>
+          {p.href.startsWith("http") ? (
+            <a href={p.href} tabIndex={hidden ? -1 : undefined} aria-label={p.name} target="_blank" rel="noopener">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.logo} alt="" className={p.className} loading="lazy" decoding="async" />
+            </a>
+          ) : (
+            <Link href={p.href} tabIndex={hidden ? -1 : undefined} aria-label={p.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.logo} alt="" className={p.className} loading="lazy" decoding="async" />
+            </Link>
+          )}
+        </li>
+      ))}
+    </ul>
   )
 }
 
 export default function QantaraPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Applications open"
-        title="Qantara, the Palestinian AI Fellowship."
-        intro={
-          <>
-            Talent isn&apos;t the missing piece. The bridge is. Qantara is a fully funded, six-month fellowship for engineers in
-            Gaza, run by{" "}
-            <EmpactUsLink href="https://empactus.org.uk" className={`font-semibold text-[#0A0A0A] underline underline-offset-4 ${focusRing}`}>
-              EmpactUs
-            </EmpactUsLink>{" "}
-            with partners. It is live now, and we are proud to be one of its partners.
-          </>
-        }
-        actions={
-          <>
-            <EmpactUsLink
-              className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-[#0A0A0A] px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-[#262626] ${focusRing}`}
-            >
-              Apply on EmpactUs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </EmpactUsLink>
-            <SmartLink
-              href="#how-it-works"
-              className={`inline-flex min-h-[52px] items-center justify-center rounded-xl border border-[#D4D4D4] px-7 py-4 text-base font-semibold text-[#0A0A0A] transition-colors hover:bg-[#F7F7F7] ${focusRing}`}
-            >
-              See how it works
-            </SmartLink>
-          </>
-        }
-      />
-
-      <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto]">
-          <ul className="grid grid-cols-2 gap-4 sm:gap-5">
-            {facts.map((fact) => (
-              <li key={fact.value} data-reveal className="rounded-[20px] border border-[#E6E6E6] p-6">
-                <p className="text-[clamp(30px,4vw,48px)] font-semibold leading-none tracking-[-0.04em]">{fact.value}</p>
-                <p className="mt-3 text-[15px] leading-[1.5] text-[#5C5C5C]">{fact.label}</p>
+    <div className={`qx ${display.variable} ${arabic.variable}`}>
+      <section aria-labelledby="q-title">
+        <div className="q-wrap q-hero">
+          <div className="q-heroText">
+            <div className="q-location">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/qantara/flag-palestine.svg" width={26} height={16} alt="" />
+              Gaza, Palestine
+              <span lang="ar" dir="rtl">
+                غزة، فلسطين
+              </span>
+              <span className="q-status">
+                <i aria-hidden="true" />
+                Applications open
+              </span>
+            </div>
+            <h1 id="q-title">
+              <Image src="/qantara/qantara-mark.png" width={240} height={275} alt="" priority />
+              Qantara
+            </h1>
+            <p className="q-subhead">The Palestinian AI Fellowship</p>
+            <p className="q-intro">
+              Six months building real software and your own AI project, with mentors from Dev Weekends. It is free, and every fellow
+              gets a <strong>$300 monthly stipend</strong> and a laptop if they need one.
+            </p>
+            <div className="q-actions">
+              <a className="q-btn" href={APPLY} target="_blank" rel="noopener">
+                Apply on EmpactUs <Arrow />
+              </a>
+              <a className="q-textlink" href="#program">
+                See the six months
+              </a>
+            </div>
+          </div>
+          <QantaraGlobe />
+        </div>
+        <div className="q-facts">
+          <ul className="q-wrap">
+            {facts.map((f) => (
+              <li key={f.value} className={f.money ? "q-money" : undefined}>
+                <strong>{f.value}</strong>
+                <span>{f.label}</span>
               </li>
             ))}
           </ul>
-          <Image
-            src="/qantara/qantara-mark.png"
-            alt="Qantara logo"
-            width={240}
-            height={275}
-            priority
-            className="mx-auto h-auto w-40 sm:w-52 lg:w-60"
-          />
         </div>
-      </Section>
+      </section>
 
-      <Section id="how-it-works" tone="gray">
-        <SectionHeading
-          eyebrow="How it works"
-          title="Six months, from learning to a career."
-          intro="Real mentors, real training and a path to a global career. This is how the six months are planned."
-        />
-        <ol className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {months.map((month, index) => (
-            <li key={month.label}>
-              <Card tone="white" className="h-full gap-3">
-                <span className="text-[13px] font-semibold tracking-[0.14em] text-[#5C5C5C]">0{index + 1}</span>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5C5C5C]">{month.label}</p>
-                <h3 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.02em]">{month.title}</h3>
-                <p className="text-[15px] leading-[1.6] text-[#404040]">{month.text}</p>
-              </Card>
-            </li>
-          ))}
-        </ol>
-        <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {qantaraStages.map((stage) => (
-            <li key={stage.name} className="rounded-xl border border-[#E6E6E6] bg-white px-5 py-4 text-[15px]">
-              <span className="font-semibold">{stage.name}</span>
-              <span className="text-[#5C5C5C]">: {stage.text}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section>
-        <SectionHeading eyebrow="Who can apply" title="Is this for you?" />
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {whoCanApply.map((rule) => (
-            <li key={rule} className="rounded-xl bg-[#F7F7F7] px-6 py-5 text-[17px] leading-[1.5] text-[#262626]">
-              {rule}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Panel>
-        <Eyebrow onDark>Applications</Eyebrow>
-        <h2 className="mt-3.5 max-w-[20ch] text-[clamp(32px,4vw,52px)] font-semibold leading-[1.05] tracking-[-0.04em]">
-          EmpactUs runs applications and answers questions.
-        </h2>
-        <p className="mt-4 max-w-[56ch] text-[17px] leading-[1.6] text-[#C7C7C7]">
-          Everything about the fellowship, including how to apply, is on the EmpactUs Qantara page. We are not a separate door:
-          start there.
-        </p>
-        <div className="mt-8">
-          <EmpactUsLink
-            className={`inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-white px-7 py-4 text-base font-semibold text-[#0A0A0A] transition-colors hover:bg-[#E6E6E6] focus-visible:outline-white ${focusRing}`}
-          >
-            Go to the Qantara page on EmpactUs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </EmpactUsLink>
+      <section className="q-partners" aria-labelledby="q-partners">
+        <div className="q-wrap q-roll">
+          <h2 id="q-partners">
+            Program
+            <br />
+            partners
+          </h2>
+          <div className="q-window">
+            <div className="q-belt">
+              <PartnerLogos />
+              <PartnerLogos hidden />
+            </div>
+          </div>
         </div>
-      </Panel>
+      </section>
 
-      <Section>
-        <SectionHeading
-          eyebrow="Partners"
-          title="Built by a bridge of partners."
-          intro="Eight organizations stand behind Qantara. Each link goes to the partner's own site."
-        />
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          <li data-reveal>
-            <SmartLink
-              href="/"
-              aria-label="Dev Weekends"
-              className={`group flex h-20 items-center justify-center rounded-xl border border-[#E6E6E6] px-4 transition duration-200 hover:border-[#0A0A0A] ${focusRing}`}
-            >
-              <BrandLogo height={44} />
-            </SmartLink>
-          </li>
-          {qantaraPartners.map((partner) => (
-            <li key={partner.name} data-reveal>
-              <SmartLink
-                href={partner.href}
-                aria-label={partner.name}
-                className={`group flex h-20 items-center justify-center rounded-xl border border-[#E6E6E6] px-4 transition duration-200 hover:border-[#0A0A0A] ${focusRing}`}
-              >
-                <LogoMark org={partner} muted={false} />
-              </SmartLink>
-            </li>
+      <section aria-label="The program">
+        <SixMonths />
+      </section>
+
+      <section className="q-apply" id="apply" aria-labelledby="q-apply">
+        <div className="q-wrap q-block">
+          <div data-reveal>
+            <p className="q-eyebrow">Applying</p>
+            <h2 id="q-apply">Is Qantara for you?</h2>
+            <p className="q-lead">
+              Applications go through our partner EmpactUs. Read who can apply, then give yourself up to an hour for the form.
+            </p>
+          </div>
+          <div className="q-applyGrid">
+            <div data-reveal>
+              <h3>Who can apply</h3>
+              <ul className="q-checks">
+                {whoCanApply.map((rule) => (
+                  <li key={rule}>
+                    <Check />
+                    {rule}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div data-reveal>
+              <h3>How selection works</h3>
+              <ol className="q-steps" style={{ marginTop: "1.6rem" }}>
+                {steps.map((s) => (
+                  <li key={s.title}>
+                    <b>{s.title}</b>
+                    <span>{s.text}</span>
+                  </li>
+                ))}
+              </ol>
+              <a className="q-btn" href={APPLY} target="_blank" rel="noopener">
+                Start your application <Arrow />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <PayItForward />
+
+      <section className="q-wrap q-block" aria-labelledby="q-community">
+        <div data-reveal>
+          <p className="q-eyebrow">Who mentors you</p>
+          <h2 id="q-community">The Dev Weekends community</h2>
+          <p className="q-lead">
+            Dev Weekends is a free, international community of engineers. Our members teach, review code and help each other find
+            work. These numbers cover <Link href="/#impact">all our programs</Link>.
+          </p>
+        </div>
+        <dl className="q-numbers">
+          {numbers.map((n) => (
+            <div key={n.label}>
+              <dt>{n.label}</dt>
+              <dd>
+                <CountUp value={n.value} />
+              </dd>
+            </div>
           ))}
-        </ul>
-        <p className="mt-10 max-w-[62ch] text-[17px] leading-[1.6] text-[#404040]">
-          Dev Weekends is a free, international community of engineers. We are glad to put our mentors and our way of learning
-          behind a program that helps talented engineers in Gaza open doors to the world. Questions about Qantara itself go to{" "}
-          <EmpactUsLink href="https://empactus.org.uk" className={`font-semibold text-[#0A0A0A] underline underline-offset-4 ${focusRing}`}>
-            EmpactUs
-          </EmpactUsLink>
-          .
-        </p>
-      </Section>
-    </>
+        </dl>
+      </section>
+
+      <section className="q-wrap q-block q-two q-faq" aria-labelledby="q-faq" style={{ borderTop: "1px solid var(--q-line)" }}>
+        <div data-reveal>
+          <p className="q-eyebrow">Questions</p>
+          <h2 id="q-faq">Before you apply</h2>
+          <p className="q-lead">
+            Anything not answered here is on the{" "}
+            <a href={LINKS.qantara} target="_blank" rel="noopener">
+              Qantara page at EmpactUs
+            </a>
+            .
+          </p>
+          <a className="q-btn" href={APPLY} target="_blank" rel="noopener">
+            Apply on EmpactUs <Arrow />
+          </a>
+        </div>
+        <div data-reveal>
+          {faqs.map((f, i) => (
+            <details key={f.q} open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
   )
 }
