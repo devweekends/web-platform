@@ -116,7 +116,7 @@ export default function QantaraPage() {
   return (
     <div className={`qx ${display.variable} ${arabic.variable}`}>
       {/* Hero: the name is stitched in as the page opens */}
-      <section className="q-dark q-hero" aria-labelledby="q-title">
+      <section className="q-natural q-hero" aria-labelledby="q-title">
         <div className="q-wrap">
           <p className="q-place">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -257,7 +257,7 @@ export default function QantaraPage() {
       </section>
 
       {/* Qantara means bridge, and tatreez survives because each generation teaches the next */}
-      <section className="q-dark q-bridge" aria-labelledby="q-bridge">
+      <section className="q-natural q-bridge" aria-labelledby="q-bridge">
         <div className="q-wrap">
           <BridgeArch />
           <div className="q-bridgeText">
