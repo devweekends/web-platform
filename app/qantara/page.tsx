@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Noto_Kufi_Arabic, Space_Grotesk } from "next/font/google"
 
 import { LINKS, qantaraPartners } from "@/components/home/data"
@@ -106,10 +107,17 @@ function PartnerLogos({ hidden }: { hidden?: boolean }) {
     <ul className="q-logos" aria-hidden={hidden || undefined}>
       {all.map((p) => (
         <li key={p.name}>
-          <a href={p.href} tabIndex={hidden ? -1 : undefined} aria-label={p.name} {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.logo} alt="" className={p.className} loading="lazy" decoding="async" />
-          </a>
+          {p.href.startsWith("http") ? (
+            <a href={p.href} tabIndex={hidden ? -1 : undefined} aria-label={p.name} target="_blank" rel="noopener">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.logo} alt="" className={p.className} loading="lazy" decoding="async" />
+            </a>
+          ) : (
+            <Link href={p.href} tabIndex={hidden ? -1 : undefined} aria-label={p.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.logo} alt="" className={p.className} loading="lazy" decoding="async" />
+            </Link>
+          )}
         </li>
       ))}
     </ul>
@@ -233,7 +241,7 @@ export default function QantaraPage() {
           <h2 id="q-community">The Dev Weekends community</h2>
           <p className="q-lead">
             Dev Weekends is a free, international community of engineers. Our members teach, review code and help each other find
-            work. These numbers cover <a href="/#impact">all our programs</a>.
+            work. These numbers cover <Link href="/#impact">all our programs</Link>.
           </p>
         </div>
         <dl className="q-numbers">
