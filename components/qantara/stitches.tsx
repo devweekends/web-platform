@@ -15,7 +15,8 @@ const THREAD: Record<string, string> = {
  * A cross-stitch chart drawn as SVG. Each stitch is two threads. It sews the
  * way tatreez is worked: along a row it lays every "/" half stitch, then comes
  * back crossing each one with "\", then moves to the next row. The chart sews
- * itself in once, on load or when it scrolls into view.
+ * itself in once, on load or when it scrolls into view. On load it needs no
+ * JavaScript, so it shows even while the page script is still downloading.
  */
 export function Stitches({
   chart,
@@ -44,10 +45,8 @@ export function Stitches({
   useEffect(() => {
     const svg = ref.current
     if (!svg) return
-    if (start === "load") {
-      const id = requestAnimationFrame(() => svg.classList.add("is-sewn"))
-      return () => cancelAnimationFrame(id)
-    }
+    // Charts that sew on load start from CSS alone (see the class below), so a slow script never leaves them blank
+    if (start === "load") return
     const watch = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -99,7 +98,7 @@ export function Stitches({
   return (
     <svg
       ref={ref}
-      className={`q-stitch ${className}`}
+      className={`q-stitch ${start === "load" ? "is-sewn " : ""}${className}`}
       viewBox={`0 0 ${width} ${height}`}
       role={label ? "img" : undefined}
       aria-label={label}
