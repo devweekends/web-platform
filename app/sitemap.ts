@@ -43,6 +43,7 @@ const pages: Entry[] = [
   { path: '/brand', changeFrequency: 'monthly', priority: 0.4 },
   { path: '/qantara', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/presentation', changeFrequency: 'monthly', priority: 0.4 },
+  { path: '/agents-at-work', changeFrequency: 'yearly', priority: 0.5 },
   { path: '/dsoc/projects', changeFrequency: 'weekly', priority: 0.6 },
 ]
 

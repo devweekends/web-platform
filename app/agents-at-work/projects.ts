@@ -1,0 +1,67 @@
+export type Project = {
+  name: string
+  repo: string
+  /** What it does, in a few words */
+  about: string
+  /** A picture of the app, for projects that have one online */
+  image?: string
+}
+
+/** Every project submitted to Agents at Work, once each, A to Z */
+export const projects: Project[] = [
+  { name: "Ask Both", repo: "https://github.com/KhawajaAfnan/ask-both", about: "Finds where a business’s own pages contradict each other" },
+  { name: "Aumon", repo: "https://github.com/EbadullahJ/Aumon", about: "A cafe chat assistant in English, Urdu and Roman Urdu", image: "/agents-at-work/apps/aumon.jpg" },
+  { name: "BakeSupply AI", repo: "https://github.com/nimrahnaeem192/bakesupply-ai", about: "Finds bakeries the right ingredients across suppliers" },
+  { name: "BazaarIntel", repo: "https://github.com/Abdulla6h77/supplier-agent", about: "Finds suppliers, real prices and minimum orders" },
+  { name: "Bid Proof AI", repo: "https://github.com/Anas-wasti/bidproof-ai", about: "Checks if a company is ready to bid on a tender" },
+  { name: "Brandify", repo: "https://github.com/Alice9102-dev/Brandify", about: "Competitor prices and reviews for clothing brands" },
+  { name: "BrandShield", repo: "https://github.com/muhammad0727/BrandShield-olostep", about: "Hunts down counterfeit listings of a brand’s products" },
+  { name: "Buyer Radar", repo: "https://github.com/khaledGadelhaQ/buyer-radar", about: "Finds importers who already buy an exporter’s product", image: "/agents-at-work/apps/buyer-radar.jpg" },
+  { name: "CODGuard AI", repo: "https://github.com/Amir-Moavia/CODGuard-AI", about: "Spots risky cash-on-delivery orders before they ship" },
+  { name: "CompanyLens", repo: "https://github.com/Talha-Here/olostep-CompanyLens_AI-", about: "A cited research report on any company" },
+  { name: "Cyphex Scout", repo: "https://github.com/faizanmujahid100-cyphex/olostep-main", about: "Finds local businesses that need a better web presence", image: "/agents-at-work/apps/cyphex.jpg" },
+  { name: "Driftwatch", repo: "https://github.com/Ali-Razahaider/driftwatch", about: "Finds retired AI models and expired software in your code" },
+  { name: "Export Hunter Ai", repo: "https://github.com/huxynsys/EXPORT-HUNTER-AI", about: "Finds foreign buyers for a product and a country", image: "/agents-at-work/apps/export-hunter.jpg" },
+  { name: "ExportMate AI", repo: "https://github.com/firza-malik/ExportMateAI", about: "Finds international buyers for Pakistani exporters" },
+  { name: "ExportReady AI", repo: "https://github.com/Safian62/ExportReady-AI", about: "Checks export documents against official requirements" },
+  { name: "Findaly", repo: "https://github.com/alishair7071/findaly", about: "Finds customers who already need what you sell", image: "/agents-at-work/findaly.jpg" },
+  { name: "Fix First", repo: "https://github.com/Talha-Tahir2001/fix-first", about: "Turns public reviews into a ranked list of fixes", image: "/agents-at-work/apps/fix-first.jpg" },
+  { name: "Hisaab", repo: "https://github.com/Junaidcodecrafter/hisaab-ai", about: "Prices a Pakistani wedding from live web data", image: "/agents-at-work/apps/hisaab.jpg" },
+  { name: "Leadora", repo: "https://github.com/Mueeza-Irfan/Leadora", about: "Finds companies showing live signs they want to buy", image: "/agents-at-work/apps/leadora.jpg" },
+  { name: "Leadsmith", repo: "https://github.com/HHARC/olostep-local-lead-agent", about: "Finds local businesses that need help online" },
+  { name: "Manzilo", repo: "https://github.com/Muhammad-Abdullah3/Manzilo", about: "Finds property listings and relays replies on WhatsApp" },
+  { name: "Market Watch", repo: "https://github.com/abdurrehman-11/market-watch", about: "Tracks competitor prices and stock as they change" },
+  { name: "MarketPulse AI", repo: "https://github.com/qurban1ali/marketpulse-ai", about: "Writes a source-linked market research report" },
+  { name: "MarketWatch AI", repo: "https://github.com/mjawariatariq/MarketWatch-AI", about: "Price history for Pakistani fashion brands" },
+  { name: "MatchKaro", repo: "https://github.com/kadee99/pipore-ninjas", about: "Helps shop staff check a price-match request", image: "/agents-at-work/apps/matchkaro.jpg" },
+  { name: "MedWatch PK", repo: "https://github.com/Mian-123/medwatch-pk", about: "Checks pharmacy stock against drug recalls" },
+  { name: "MoatMap", repo: "https://github.com/Ameer-Hamza289/moat-map", about: "Finds the gaps your competitors leave open", image: "/agents-at-work/moatmap.jpg" },
+  { name: "Ocularis", repo: "https://github.com/adilamjad00/Ocularis", about: "Watches rival stores overnight and suggests three moves", image: "/agents-at-work/apps/ocularis.jpg" },
+  { name: "OpportunityAI", repo: "https://github.com/ammar869/opportunityAI", about: "Matches students to scholarships and internships" },
+  { name: "Orbio", repo: "https://github.com/waqar2403/orbio", about: "Turns real user stories into content", image: "/agents-at-work/orbio.jpg" },
+  { name: "Parallax", repo: "https://github.com/justahmed06/Parallax", about: "Compares a product with its rivals and proposes changes" },
+  { name: "PICKED", repo: "https://github.com/abdullahiftikharcode/PICKED", about: "Tests whether AI assistants recommend your business" },
+  { name: "Price Pilot AI", repo: "https://github.com/Sanaullah-01/pricepilot-ai", about: "Charts competitor prices over time" },
+  { name: "PromptRank", repo: "https://github.com/daniyalsalman/olostep_hackathon-", about: "Measures how a business shows up in AI answers" },
+  { name: "Proofer", repo: "https://github.com/HamzaAmir1470/Bakery-Agent", about: "Compares bread prices across Lahore bakeries" },
+  { name: "ProofPitch", repo: "https://github.com/mufeezhanif/proofpitch", about: "Finds businesses with a problem you can fix", image: "/agents-at-work/apps/proofpitch.jpg" },
+  { name: "ProspectIQ", repo: "https://github.com/FurqanAlyy/ProspectIQ-Autonomous-B2B-Lead-Generation-Opportunity-Intelligence-Platform", about: "Ranks B2B companies that match your ideal customer" },
+  { name: "ProspectIQ", repo: "https://github.com/shahzaib442/ProspectIQ", about: "Finds and scores clients for software agencies" },
+  { name: "Prospectra", repo: "https://github.com/Muhamad-Yahya/Prospectra", about: "Finds and scores B2B prospects by location", image: "/agents-at-work/apps/prospectra.jpg" },
+  { name: "Review Analyzer", repo: "https://github.com/musfirahwaqar412-coder/review_analyzer", about: "Ranks what a restaurant’s customers complain about" },
+  { name: "ReviewRadar", repo: "https://github.com/taba123-debug/reviewRadar", about: "Finds a restaurant’s reviews across the web" },
+  { name: "RivalBite", repo: "https://github.com/UsmanTariq-542/olostep-hack", about: "Studies a restaurant’s Foodpanda rivals" },
+  { name: "RivalWatch", repo: "https://github.com/nazeer-ahmed-cs/RivalWatch", about: "Spots new arrivals and price drops at rival brands" },
+  { name: "ShadowBoard", repo: "https://github.com/shahraiz109/ShadowBoard", about: "Turns rivals’ complaints into better website copy" },
+  { name: "ShopTrace PK", repo: "https://github.com/im-Toqeer-506/olostep-project", about: "Finds retail shops in Lahore by product and area" },
+  { name: "Signal-to-Send", repo: "https://github.com/yousef100/hackathon", about: "Finds companies hiring for the problem you solve", image: "/agents-at-work/apps/signal-to-send.jpg" },
+  { name: "SmartPedhi AI", repo: "https://github.com/shakeel143/smartpedhi-ai", about: "Checks live farm-input prices across Pakistan" },
+  { name: "SourceProof", repo: "https://github.com/ameer-hamza68/SourceProof", about: "Checks an overseas supplier’s claims" },
+  { name: "SwitchSignal", repo: "https://github.com/rashmi09-sys/SwitchSignal", about: "Finds companies that could use your product", image: "/agents-at-work/apps/switchsignal.jpg" },
+  { name: "TaleemRadar", repo: "https://github.com/mariiii-03/TaleemRadar", about: "Finds admissions and scholarships for Pakistani students", image: "/agents-at-work/apps/taleemradar.jpg" },
+  { name: "TenderX", repo: "https://github.com/syed-hannan-ali/TenderX", about: "Chat with government tenders, cited to the page" },
+  { name: "Threadsight", repo: "https://github.com/dawoodshah04/threadsight-olostep", about: "Finds problems worth solving in public complaints" },
+  { name: "TrustScout AI", repo: "https://github.com/hamzaaumerr/trustscout-ai", about: "Scores how far you can trust a website" },
+  { name: "Valtrix", repo: "https://github.com/codebysana/Valtrix", about: "Tracks rival listings on Pakistani marketplaces" },
+  { name: "Zaiqa", repo: "https://github.com/TayabAmir/Zaiqa", about: "Reads restaurant reviews, dish by dish" },
+]

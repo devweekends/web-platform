@@ -1,0 +1,46 @@
+/*
+ * Olostep's event branding: near-black Inter with the last line in blue, on
+ * white washed with pale blue light.
+ */
+.aw {
+  color: #1c1c1e;
+  font-family: var(--aw-font), system-ui, sans-serif;
+}
+.aw-display {
+  font-weight: 400;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+.aw-ground {
+  background:
+    radial-gradient(60% 70% at 100% 8%, #d3effc 0%, transparent 100%),
+    radial-gradient(75% 60% at 8% 88%, #d6e6fd 0%, transparent 100%),
+    linear-gradient(120deg, #fff 30%, #e9f2fe 62%, #fbfcff 100%);
+}
+.aw-link {
+  text-decoration: underline;
+  text-decoration-color: rgb(19 105 230 / 0.35);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.32em;
+  transition: text-decoration-color 150ms ease-out;
+}
+.aw-link:hover {
+  text-decoration-color: currentColor;
+}
+.aw-press {
+  transition: background-color 150ms ease-out, scale 150ms ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aw-press:active {
+    scale: 0.96;
+  }
+}
+/* Pointing at one project quiets the others */
+@media (hover: hover) and (min-width: 1024px) {
+  .aw-index a {
+    transition: color 150ms ease-out;
+  }
+  .aw-index:has(a:hover) a:not(:hover) {
+    color: #a3abb8;
+  }
+}
