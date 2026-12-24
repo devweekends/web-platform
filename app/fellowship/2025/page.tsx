@@ -41,7 +41,7 @@ const body = "mt-3 text-[15px] leading-[1.6] text-[#5C5C5C]"
 
 export default function Fellowship2025Page() {
   return (
-    <main>
+    <div>
       <PageHero
         eyebrow="Dev Weekends Fellowship"
         title="Fellowship 2025"
@@ -116,6 +116,6 @@ export default function Fellowship2025Page() {
           </Button>
         </div>
       </Panel>
-    </main>
+    </div>
   )
 }

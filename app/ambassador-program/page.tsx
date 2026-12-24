@@ -84,7 +84,7 @@ function Bullet() {
 
 export default function AmbassadorProgramPage() {
   return (
-    <main className="bg-white text-[#0A0A0A]">
+    <div className="bg-white text-[#0A0A0A]">
       <PageHero
         eyebrow="Campus Ambassador Program"
         title="Lead Dev Weekends on your campus"
@@ -180,6 +180,6 @@ export default function AmbassadorProgramPage() {
           </div>
         </div>
       </Panel>
-    </main>
+    </div>
   )
 }

@@ -101,7 +101,7 @@ const perks = [
 
 export default function MentorshipPage() {
   return (
-    <main>
+    <div>
       <MentorshipDialog />
 
       <PageHero
@@ -212,6 +212,6 @@ export default function MentorshipPage() {
           </Button>
         </div>
       </Panel>
-    </main>
+    </div>
   )
 }

@@ -211,7 +211,7 @@ export default function MentorApplicationReviewPage() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {error && (
           <div className="mb-6 p-4 bg-[var(--dsoc-pink)]/10 border-4 border-[var(--dsoc-pink)] text-[var(--dsoc-pink)]">
             {error}
@@ -438,7 +438,7 @@ export default function MentorApplicationReviewPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

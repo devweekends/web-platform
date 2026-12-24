@@ -103,7 +103,7 @@ export default function BlogClient({ items }: { items: Post[] }) {
   const tab = TABS.find((t) => t.key === active)!;
 
   return (
-    <main className="bg-white text-[#0A0A0A]">
+    <div className="bg-white text-[#0A0A0A]">
       <PageHero
         eyebrow="Read with us"
         title="News, guides and stories."
@@ -151,6 +151,6 @@ export default function BlogClient({ items }: { items: Post[] }) {
           )}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

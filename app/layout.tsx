@@ -143,9 +143,15 @@ export default function RootLayout({
       <body className={inter.className}>
         {/* The site is white with black panels. Light is forced so a visitor's dark mode does not change it. */}
         <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-white focus:px-5 focus:py-3 focus:font-semibold focus:text-[#0A0A0A] focus:shadow-lg"
+          >
+            Skip to content
+          </a>
           <div className="flex min-h-screen flex-col">
             <SiteHeader />
-            <main className="flex-1">
+            <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
               <Analytics />
               <LeadTracker />
               {children}

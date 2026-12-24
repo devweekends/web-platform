@@ -106,7 +106,7 @@ export default function AmbassadorsClient() {
   };
 
   return (
-    <main className="bg-white text-[#0A0A0A]">
+    <div className="bg-white text-[#0A0A0A]">
       <PageHero
         eyebrow="Our network"
         title="Our ambassadors"
@@ -147,6 +147,6 @@ export default function AmbassadorsClient() {
           </div>
         )}
       </Section>
-    </main>
+    </div>
   )
 }

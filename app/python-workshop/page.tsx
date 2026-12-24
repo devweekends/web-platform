@@ -20,7 +20,7 @@ const details = [
 
 export default function PythonWorkshopPage() {
   return (
-    <main>
+    <div>
       <PageHero
         title="Build your first Python tool"
         intro="A free one-day Python workshop by Dev Weekends for people who have written little or no code."
@@ -54,6 +54,6 @@ export default function PythonWorkshopPage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

@@ -126,7 +126,7 @@ export default function MenteeDashboard() {
       </header>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats */}
         <div className="grid md:grid-cols-4 gap-4 mb-8">
           <div className="dsoc-stat-card">
@@ -309,7 +309,7 @@ export default function MenteeDashboard() {
             )}
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }
