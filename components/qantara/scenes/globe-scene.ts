@@ -268,13 +268,13 @@ const markerMaterial = (shared: Shared) =>
       varying float vHome, vShow, vPulse;
       void main() {
         vHome = step(city.x, -0.5);
-        float active = vHome < 0.5 ? 1.0 - step(0.5, abs(city.x - uActive)) : 0.0;
+        float chosen = vHome < 0.5 ? 1.0 - step(0.5, abs(city.x - uActive)) : 0.0;
         vec4 view = modelViewMatrix * vec4(position, 1.0);
         float facing = dot(normalize(normalMatrix * position), normalize(-view.xyz));
         vShow = smoothstep(0.0, 0.15, facing) * (vHome > 0.5 ? 1.0 : smoothstep(0.96, 1.0, arrived(city.y)));
         vPulse = fract(uTime * (vHome > 0.5 ? 0.6 : 0.42) + city.x * 0.212);
         gl_Position = projectionMatrix * view;
-        gl_PointSize = uPixels * (vHome > 0.5 ? 0.2 : mix(0.085, 0.13, active));
+        gl_PointSize = uPixels * (vHome > 0.5 ? 0.2 : mix(0.085, 0.13, chosen));
       }`,
     fragmentShader: /* glsl */ `
       varying float vHome, vShow, vPulse;

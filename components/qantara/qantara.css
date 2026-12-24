@@ -698,6 +698,10 @@
   object-fit: contain;
   mix-blend-mode: multiply;
 }
+/* Drawn in white, for dark pages */
+.qx-partners img[src$="hoopo.svg"] {
+  filter: brightness(0.1);
+}
 
 /* Arabic */
 .qx[lang="ar"] {

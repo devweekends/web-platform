@@ -19,7 +19,7 @@ import { clamp, createStage, rgb } from "./stage"
 export type Stitch = { x: number; y: number; tone: number; rank: number }
 
 type Options = {
-  /** Cloth size in stitches. It always fits the canvas. */
+  /** Size in stitches. A cloth always fits the canvas; a strip without linen fits its height. */
   cols: number
   rows: number
   /** Thread colours, picked by each stitch's `tone` */
@@ -31,6 +31,9 @@ type Options = {
   /** How deep the waves are, in stitches */
   swell?: number
 }
+
+/** How far the lens sees to each side, as a tangent: about 11 degrees */
+const LENS = 0.194
 
 const WAVE = /* glsl */ `
   uniform float uTime, uSwell;
@@ -145,9 +148,13 @@ export function createCloth(canvas: HTMLCanvasElement, { cols, rows, tones, line
   const stage = createStage(canvas, scene, camera, {
     resize(w, h) {
       camera.aspect = w / h
-      const half = Math.tan((camera.fov * Math.PI) / 360)
-      const room = linen ? 1.12 : 1.02
-      camera.position.z = Math.max((rows + 3) / 2 / half, (cols + 3) / 2 / half / camera.aspect) * room + 2 * swell
+      // The same lens across the longer side, so the ends of a long strip are not stretched
+      const half = LENS / Math.max(1, camera.aspect)
+      camera.fov = (Math.atan(half) * 360) / Math.PI
+      const tall = (rows + 3) / 2 / half
+      const wide = (cols + 3) / 2 / half / camera.aspect
+      // A strip fills the height and may run past the sides. A cloth is shown whole.
+      camera.position.z = (linen ? Math.max(tall, wide) * 1.12 : tall * 1.02) + 2 * swell
       camera.far = camera.position.z * 2
       camera.updateProjectionMatrix()
     },
