@@ -27,7 +27,7 @@ export function HomeFooter() {
                 Join the community
               </SmartLink>
               <SmartLink
-                href="#get-involved"
+                href={LINKS.getInvolved}
                 className="inline-flex min-h-12 items-center rounded-xl border border-[#3D3D3D] px-[22px] py-3.5 text-[15px] font-medium"
               >
                 Apply to a program
