@@ -151,13 +151,22 @@ const highlights = [
 
 export default function FellowshipPage() {
   return (
-    <main>
+    <div>
       <PageHero
         eyebrow="Dev Weekends Fellowship"
         title="Fellowship 2026"
         intro="Three months of DSA training, weekend engineering projects and mentorship for 1,072 fellows, with the goal of making them industry-ready."
         actions={<FellowshipYearNav current="2026" />}
       />
+
+      <div className="border-b border-[#E6E6E6] bg-[#F7F7F7]">
+        <p className="mx-auto max-w-[1200px] px-6 py-4 text-[17px]">
+          Missed the Fellowship? 500 free mentorship seats are open.{" "}
+          <SmartLink href={LINKS.mentorshipSeats} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+            Learn more and apply
+          </SmartLink>
+        </p>
+      </div>
 
       <Panel>
         <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-start">
@@ -366,6 +375,6 @@ export default function FellowshipPage() {
           </Button>
         </div>
       </Panel>
-    </main>
+    </div>
   )
 }

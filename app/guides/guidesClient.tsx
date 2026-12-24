@@ -73,7 +73,7 @@ export default function GuidesClient({
 }) {
   const ALL = "All";
   const [activeCategory, setActiveCategory] = useState<string>(ALL);
-  const tabs = [ALL, ...categories];
+  const tabs = [ALL, ...categories.filter((category) => guides.some((g) => g.category === category))];
 
   const sorted = useMemo(
     () => [...guides].sort((a, b) => (a.order ?? 999) - (b.order ?? 999)),
@@ -100,7 +100,7 @@ export default function GuidesClient({
   );
 
   return (
-    <main className="bg-white text-[#0A0A0A]">
+    <div className="bg-white text-[#0A0A0A]">
       <PageHero
         eyebrow="By Dev Weekends"
         title="Guides"
@@ -147,6 +147,6 @@ export default function GuidesClient({
           </div>
         )}
       </Section>
-    </main>
+    </div>
   );
 }
