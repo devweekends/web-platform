@@ -32,6 +32,7 @@ export const LINKS = {
   gsocPost: "/blog/gsoc",
   lfxPost: "/blog/lfx-mentorship-2026-talha-amjad",
   sessions: "/sessions",
+  meshly: "https://github.com/orgs/devweekends/repositories?q=meshly-cloud",
   mentorshipSeats: "/blog/500-mentorship-seats",
   edorax: "https://edorax.com",
 }
@@ -233,20 +234,20 @@ export const outcomes = [
   },
 ]
 
-/** Products not live yet link to our GitHub and keep a Coming soon tag */
+/** Products not live yet link to the DWOSI project list and keep a Coming soon tag */
 export const products: { name: string; tag: string; text: string; href: string; soon?: boolean }[] = [
   { name: "Pathment", tag: "PLATFORM", text: "Runs our fellowships: clans, mentors, tasks and progress tracking.", href: LINKS.pathment },
   { name: "Edorax", tag: "PLATFORM", text: "Our courses, MindMaster included, are coming here. Learn engineering by building.", href: LINKS.edorax },
-  { name: "Meshly Cloud", tag: "FREE COMPUTE", text: "Our community cloud: shared Kubernetes from contributed compute for members' workloads.", href: "/dwosi#projects" },
+  { name: "Meshly Cloud", tag: "FREE COMPUTE", text: "Our community cloud: shared Kubernetes from contributed compute for members' workloads.", href: LINKS.meshly },
   { name: "Inroad", tag: "CAREERS", text: "Finds companies that fit you and drafts a note to the person who can hire you.", href: LINKS.inroad },
   { name: "GoalSlot", tag: "PRODUCTIVITY", text: "Goals on your calendar, deep work on a timer, progress in reports.", href: LINKS.goalslot },
-  { name: "SafeStream", tag: "LEARNING", text: "Ask a question and get the video moments that answer it, filtered by your own rules.", href: LINKS.github, soon: true },
+  { name: "SafeStream", tag: "LEARNING", text: "Ask a question and get the video moments that answer it, filtered by your own rules.", href: "/dwosi#projects", soon: true },
 ]
 
 export type Circle = { name: string; text: string; href: string | null; note?: string }
 
 export const circles: Circle[] = [
-  { name: "LFX Mentorship", text: "Prepare for Linux Foundation (LFX) mentorships", href: "/links" },
+  { name: "LFX Mentorship", text: "Prepare for Linux Foundation (LFX) mentorships", href: "/links#open-source" },
   { name: "GSoC Prep", text: "Google Summer of Code proposals, organizations and practice", href: "/links#open-source" },
   { name: "DSOC", text: "Dev Weekends Summer of Code, mentored open source", href: LINKS.dsoc },
   { name: "DWOSI", text: "Dev Weekends Open Source Initiative", href: LINKS.dwosi },
@@ -254,7 +255,7 @@ export const circles: Circle[] = [
   { name: "Weekend Deep-Dives", text: "Topic-focused intensive sessions", href: LINKS.sessions },
   { name: "2-Day Startup", text: "Onsite sprints to ship fast. Ask on Discord", href: LINKS.discord, note: "Invite only" },
   { name: "Remote Job Placement", text: "Landing international remote roles", href: "/links#placements" },
-  { name: "Mock Interviews", text: "Practice with working engineers", href: "/links#competitive-programming" },
+  { name: "Mock Interviews", text: "Practice with working engineers", href: "https://chat.whatsapp.com/J3iIn9tuoVtCD2sAPQyr9w" },
   { name: "ICPC Team", text: "Competitive programming for the ICPC contest", href: "/links#competitive-programming" },
   { name: "Hackathons", text: "Building well-engineered products together", href: "/links#events" },
   { name: "Co-Working", text: "Virtual sessions for focused work", href: LINKS.discord },
@@ -413,7 +414,7 @@ export const footerColumns = [
     title: "Platforms",
     links: [
       { label: "Pathment", href: LINKS.pathment },
-      { label: "Meshly Cloud", href: "/dwosi#projects" },
+      { label: "Meshly Cloud", href: LINKS.meshly },
       { label: "All products", href: LINKS.dwosi },
     ],
   },
@@ -435,7 +436,6 @@ export const footerColumns = [
       { label: "Stories", href: LINKS.stories },
       { label: "Community feed", href: "/feed" },
       { label: "Partners", href: LINKS.partners },
-      { label: "Projects", href: "/projects" },
       { label: "Brand kit", href: "/brand" },
       { label: LINKS.email, href: `mailto:${LINKS.email}` },
     ],

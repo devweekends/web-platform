@@ -13,7 +13,7 @@ const statusClass = (status: string) =>
  * "Start where you are": the one place to join or apply. A visitor picks who
  * they are and sees their own way in. Paths and programs come from
  * components/home/data.ts, so adding a program there updates every page.
- * On phones the choices are a swipeable row of large chips and the actions
+ * On phones the choices wrap, so all of them are visible, and the actions
  * are full-width, so the choice and the next step fit in one thumb reach.
  */
 export function StartHere() {
@@ -31,7 +31,7 @@ export function StartHere() {
         <div
           role="tablist"
           aria-label="Who are you"
-          className="-mx-6 mt-8 flex snap-x scroll-px-6 gap-2 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden"
+          className="mt-8 flex flex-wrap gap-2 pb-2"
         >
           {startPaths.map((p) => {
             const active = p.id === selected
@@ -44,7 +44,7 @@ export function StartHere() {
                 aria-selected={active}
                 aria-controls="start-panel"
                 onClick={() => setSelected(p.id)}
-                className={`min-h-12 shrink-0 snap-start whitespace-nowrap rounded-full border px-5 text-[15px] font-semibold transition-colors ${
+                className={`min-h-12 rounded-full border px-4 sm:px-5 text-[15px] font-semibold transition-colors ${
                   active
                     ? "border-[#0A0A0A] bg-[#0A0A0A] text-white"
                     : "border-[#D4D4D4] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]"
@@ -62,7 +62,7 @@ export function StartHere() {
           aria-labelledby={`start-tab-${path.id}`}
           className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12"
         >
-          <div className="flex flex-col gap-4 rounded-[20px] bg-[#0A0A0A] p-6 text-white sm:p-9 lg:col-span-5">
+          <div className="flex flex-col gap-4 rounded-[20px] bg-[#0A0A0A] p-6 text-white sm:p-9 lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
             <h3 className="text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[32px]">{path.heading}</h3>
             <p className="text-[15px] leading-[1.6] text-[#C7C7C7]">{path.text}</p>
             <div className="mt-2 flex flex-col gap-3">
