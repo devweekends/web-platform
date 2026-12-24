@@ -17,18 +17,11 @@ const en = {
   title: "The Palestinian AI Fellowship.",
   intro: "Qantara means bridge. Thirty fellows in Gaza spend six months building AI projects with Dev Weekends mentors, fully funded.",
   seeCurriculum: "See the curriculum",
-  globe: "A globe with Gaza marked. Lines of light run from Gaza to cities on every continent.",
+  globe: "A globe with Gaza marked.",
+  gaza: "Gaza",
   nameOther: "قنطرة",
   bridge: "30 bars, one for each fellow. The pattern below is from the keffiyeh: olive leaves and a fishing net.",
   rotate: "Rotate the globe",
-
-  storyKicker: "How one project could travel",
-  stories: [
-    { city: "Gaza", text: "A fellow builds a tool that turns recorded lessons into Arabic study notes." },
-    { city: "Lahore", text: "A teacher finds the open-source project. Together, they add support for Urdu." },
-    { city: "Nairobi", text: "The fellow mentors a student who adapts the tool for classmates learning in Swahili." },
-  ],
-  storyNote: "An example to show the idea, not a project that exists yet.",
 
   perksKicker: "Fully funded",
   perksTitle: "What’s covered.",
@@ -74,7 +67,7 @@ const en = {
   payKicker: "Pay it forward",
   payTitle: "Cross the bridge.",
   payTitleMore: "Bring others with you.",
-  payText: "There is no fee and nothing to repay. When you’re ready, help two or three other learners: review a pull request, debug a project together or run a mock interview.",
+  payText: "There is no fee and nothing to repay. When you’re ready, help two or three other learners in Gaza: review a pull request, debug a project together or run a mock interview.",
   payGroups: [
     { title: "1 fellow", text: "learns with a mentor" },
     { title: "3 learners", text: "helped by that fellow" },
@@ -162,18 +155,11 @@ const ar: QantaraCopy = {
   title: "زمالة فلسطينية للذكاء الاصطناعي",
   intro: "القنطرة جسر. يبني ثلاثون زميلًا وزميلة في غزة مشاريع ذكاء اصطناعي على مدى ستة أشهر مع مرشدين من ديف ويكندز، بتمويل كامل.",
   seeCurriculum: "استكشف المنهج",
-  globe: "كرة أرضية عليها موقع غزة، وخطوط من الضوء تمتد من غزة إلى مدن في كل القارات.",
+  globe: "كرة أرضية عليها موقع غزة.",
+  gaza: "غزة",
   nameOther: "Qantara",
   bridge: "30 عمودًا، عمود لكل زميل وزميلة. والنقشة في الأسفل من الكوفية: أوراق الزيتون وشبكة الصيد.",
   rotate: "تدوير الكرة الأرضية",
-
-  storyKicker: "كيف يمكن لمشروع واحد أن يعبر الحدود؟",
-  stories: [
-    { city: "غزة", text: "تبني زميلة أداة تحوّل تسجيلات الدروس إلى ملخصات دراسية باللغة العربية." },
-    { city: "لاهور", text: "يكتشف معلّم المشروع المفتوح المصدر، ويتعاون مع الزميلة لإضافة دعم اللغة الأردية." },
-    { city: "نيروبي", text: "ترشد الزميلة طالبًا يكيّف الأداة لزملائه الذين يدرسون باللغة السواحيلية." },
-  ],
-  storyNote: "مثال لتوضيح الفكرة، وليس مشروعًا قائمًا بعد.",
 
   perksKicker: "تمويل كامل",
   perksTitle: "ماذا توفر لك الزمالة؟",
@@ -216,7 +202,7 @@ const ar: QantaraCopy = {
   payKicker: "مرّر العطاء",
   payTitle: "اعبر القنطرة.",
   payTitleMore: "وساعد غيرك على العبور.",
-  payText: "لا توجد رسوم أو مبالغ عليك ردها. حين تكون مستعدًا، ساعد اثنين أو ثلاثة من المتعلمين: راجع شيفرتهم أو ساعدهم في حلّ مشكلة برمجية أو تدرّب معهم على مقابلة عمل.",
+  payText: "لا توجد رسوم أو مبالغ عليك ردها. حين تكون مستعدًا، ساعد اثنين أو ثلاثة من المتعلمين في غزة: راجع شيفرتهم أو ساعدهم في حلّ مشكلة برمجية أو تدرّب معهم على مقابلة عمل.",
   payGroups: [
     { title: "زميل واحد", text: "يتعلم مع مرشد" },
     { title: "3 متعلمين", text: "يساعدهم ذلك الزميل" },

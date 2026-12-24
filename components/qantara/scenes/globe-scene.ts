@@ -1,9 +1,6 @@
 import {
-  BackSide,
   BufferAttribute,
   BufferGeometry,
-  CatmullRomCurve3,
-  FrontSide,
   Group,
   LineSegments,
   Mesh,
@@ -12,60 +9,31 @@ import {
   Scene,
   ShaderMaterial,
   SphereGeometry,
-  TubeGeometry,
   Vector3,
 } from "three"
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js"
 
 import { LAND } from "../art/land"
 import { clamp, createStage, rgb, smooth } from "./stage"
 
 /**
- * The Qantara globe. It opens on Gaza, then threads leave Gaza for cities around
- * the world while a wave of light crosses the land behind them. The routes are
- * an illustration of where work could travel, not a map of real projects.
+ * The Qantara globe. Qantara is only for Gaza, so Gaza is the only place marked.
+ * Every few seconds a wave of light leaves it and crosses the land.
  */
 
 type LatLon = [number, number]
 
 const RAD = Math.PI / 180
 const GAZA: LatLon = [31.5, 34.47]
-/** The first two are the cities in the story under the globe */
-const CITIES: LatLon[] = [
-  [31.55, 74.34],
-  [-1.29, 36.82],
-  [51.5, -0.12],
-  [14.7, -17.44],
-  [-23.55, -46.63],
-  [43.65, -79.38],
-  [-6.2, 106.85],
-  [35.67, 139.65],
-  [41.9, 12.5],
-  [6.52, 3.38],
-  [33.7, 73.05],
-  [55.75, 37.62],
-  [1.35, 103.8],
-  [37.78, -122.42],
-  [-33.87, 151.21],
-  [-26.2, 28],
-  [23.8, 90.4],
-  [40.7, -74],
-  [-12, -77],
-]
-/** Where the globe turns to for Gaza, Lahore and Nairobi: [longitude, latitude] */
-const VIEWS: [number, number][] = [
-  [25, 14],
-  [48, 19],
-  [16, -2],
-]
+/** Where the globe turns to at the start: [longitude, latitude] */
+const VIEW: [number, number] = [25, 14]
+/** Seconds between two waves of light */
+const WAVE = 8
 
 const FOV = 24
 /** Puts the edge of the globe at 256/360 of the half width, the circle the page's rings are drawn around */
 const DISTANCE = 6.691
-/** Seconds until every route has arrived, when the slow sway starts */
+/** Seconds until the first wave has passed, when the slow sway starts */
 const ARRIVED = 4.2
-
-const delayOf = (city: number) => (city % 7) * 0.14
 
 function place([lat, lon]: LatLon) {
   const a = lat * RAD
@@ -97,42 +65,12 @@ function gridLines() {
   return new BufferGeometry().setAttribute("position", floats(out, 3))
 }
 
-/** Every route in one mesh, so they cost one draw call. `route` is index, delay, speed, seed. */
-function routeTubes() {
-  const home = place(GAZA)
-  return mergeGeometries(
-    CITIES.map((city, i) => {
-      const end = place(city)
-      const angle = home.angleTo(end)
-      const height = Math.min(0.24, 0.06 + angle * 0.085)
-      const bow = i === 1 || i % 2 === 0 ? 0.1 : -0.1
-      const side = new Vector3().crossVectors(home, end).normalize().multiplyScalar(bow)
-      const line = Array.from({ length: 41 }, (_, k) => {
-        const t = k / 40
-        const lift = Math.sin(Math.PI * t)
-        return home
-          .clone()
-          .multiplyScalar(Math.sin((1 - t) * angle))
-          .addScaledVector(end, Math.sin(t * angle))
-          .normalize()
-          .addScaledVector(side, lift)
-          .setLength(1.004 + height * lift)
-      })
-      const tube = new TubeGeometry(new CatmullRomCurve3(line), 72, 0.0033, 6)
-      const info = [i, delayOf(i), 0.13 + (i % 4) * 0.03, i * 0.471]
-      tube.setAttribute("route", floats(Array.from({ length: tube.attributes.position.count }, () => info).flat(), 4))
-      return tube
-    }),
-  )
-}
-
-type Shared = Record<"uTime" | "uGrow" | "uActive" | "uPixels" | "uWave", { value: number }> & { uFrom: { value: Vector3 } }
+type Shared = Record<"uTime" | "uPixels" | "uWave", { value: number }> & { uFrom: { value: Vector3 } }
 
 const HEAD = /* glsl */ `
-  uniform float uTime, uGrow, uActive, uPixels, uWave;
+  uniform float uTime, uPixels, uWave;
   uniform vec3 uFrom;
   const vec3 SUN = vec3(-0.531, 0.599, 0.599);
-  float arrived(float delay) { return smoothstep(0.0, 1.0, (uGrow - delay) / 1.5); }
 `
 
 const seaMaterial = (shared: Shared) =>
@@ -219,44 +157,7 @@ const gridMaterial = () =>
       void main() { gl_FragColor = vec4(0.8, 0.8, 0.8, 0.13 * smoothstep(0.0, 0.3, vFacing)); }`,
   })
 
-/** `outline` draws the same tube a little thicker and dark behind the light one, like cut paper */
-const routeMaterial = (shared: Shared, outline: boolean) =>
-  new ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    side: outline ? BackSide : FrontSide,
-    uniforms: shared,
-    vertexShader: /* glsl */ `
-      ${HEAD}
-      attribute vec4 route;
-      varying float vAt, vActive, vLight, vEnd;
-      void main() {
-        vAt = uv.x;
-        vEnd = arrived(route.y);
-        vActive = 1.0 - step(0.5, abs(route.x - uActive));
-        // A light that runs along the thread with a tail behind it
-        float behind = fract(uTime * route.z + route.w) - vAt;
-        vLight = behind > 0.0 ? exp(-behind * 16.0) : exp(behind * 160.0);
-        float extra = vActive * 0.0042 + vLight * 0.0036 + ${outline ? "0.0036" : "0.0"};
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normal * extra, 1.0);
-      }`,
-    fragmentShader: outline
-      ? /* glsl */ `
-      varying float vAt, vEnd;
-      void main() {
-        if (vAt > vEnd || vEnd < 0.002) discard;
-        gl_FragColor = vec4(0.04, 0.04, 0.04, 0.7);
-      }`
-      : /* glsl */ `
-      varying float vAt, vActive, vLight, vEnd;
-      void main() {
-        if (vAt > vEnd || vEnd < 0.002) discard;
-        vec3 color = mix(vec3(0.86), vec3(1.0), vActive);
-        gl_FragColor = vec4(mix(color, vec3(1.0), vLight), mix(0.86, 1.0, max(vActive, vLight)));
-      }`,
-  })
-
-/** Gaza is an eight-pointed star, the first motif most stitchers learn. The other cities are plain dots. */
+/** Gaza is an eight-pointed star, the first motif most stitchers learn */
 const markerMaterial = (shared: Shared) =>
   new ShaderMaterial({
     transparent: true,
@@ -264,35 +165,28 @@ const markerMaterial = (shared: Shared) =>
     uniforms: shared,
     vertexShader: /* glsl */ `
       ${HEAD}
-      attribute vec2 city;
-      varying float vHome, vShow, vPulse;
+      varying float vShow, vPulse;
       void main() {
-        vHome = step(city.x, -0.5);
-        float chosen = vHome < 0.5 ? 1.0 - step(0.5, abs(city.x - uActive)) : 0.0;
         vec4 view = modelViewMatrix * vec4(position, 1.0);
-        float facing = dot(normalize(normalMatrix * position), normalize(-view.xyz));
-        vShow = smoothstep(0.0, 0.15, facing) * (vHome > 0.5 ? 1.0 : smoothstep(0.96, 1.0, arrived(city.y)));
-        vPulse = fract(uTime * (vHome > 0.5 ? 0.6 : 0.42) + city.x * 0.212);
+        vShow = smoothstep(0.0, 0.15, dot(normalize(normalMatrix * position), normalize(-view.xyz)));
+        vPulse = fract(uTime * 0.6);
         gl_Position = projectionMatrix * view;
-        gl_PointSize = uPixels * (vHome > 0.5 ? 0.2 : mix(0.085, 0.13, chosen));
+        gl_PointSize = uPixels * 0.2;
       }`,
     fragmentShader: /* glsl */ `
-      varying float vHome, vShow, vPulse;
+      varying float vShow, vPulse;
       void main() {
         vec2 p = (gl_PointCoord - 0.5) * 2.0;
         float r = length(p);
         float edge = fwidth(r) * 1.2;
-        float core = vHome > 0.5 ? 0.33 : 0.36;
+        float core = 0.33;
         vec3 white = vec3(1.0), black = vec3(0.04);
         float ringAt = core + (0.95 - core) * vPulse;
         float ring = (1.0 - smoothstep(0.0, 0.05 + edge, abs(r - ringAt))) * (1.0 - vPulse) * 0.9;
         float disc = 1.0 - smoothstep(core - edge, core, r);
         float inner = 1.0 - smoothstep(core * 0.74 - edge, core * 0.74, r);
-        vec3 fill = mix(white, black, inner);
-        if (vHome > 0.5) {
-          float star = r - core * mix(0.26, 0.6, pow(abs(cos(atan(p.y, p.x) * 4.0)), 1.6));
-          fill = mix(fill, white, 1.0 - smoothstep(-edge, edge, star));
-        }
+        float star = r - core * mix(0.26, 0.6, pow(abs(cos(atan(p.y, p.x) * 4.0)), 1.6));
+        vec3 fill = mix(mix(white, black, inner), white, 1.0 - smoothstep(-edge, edge, star));
         vec4 color = mix(vec4(white, ring), vec4(fill, 1.0), disc);
         if (color.a * vShow < 0.01) discard;
         gl_FragColor = vec4(color.rgb, color.a * vShow);
@@ -303,15 +197,11 @@ export type GlobeLabel = { x: number; y: number; visible: boolean }
 
 export function createGlobe(
   canvas: HTMLCanvasElement,
-  /** Called every frame with where Gaza and the story's city are, in pixels, so the page can place its own labels */
-  onLabels?: (home: GlobeLabel, city: GlobeLabel) => void,
-  /** Called when the visitor turns the globe */
-  onTurn?: () => void,
+  /** Called every frame with where Gaza is, in pixels, so the page can place its own label */
+  onLabel?: (home: GlobeLabel) => void,
 ) {
   const shared: Shared = {
     uTime: { value: 0 },
-    uGrow: { value: -1 },
-    uActive: { value: -9 },
     uPixels: { value: 500 },
     uWave: { value: 9 },
     uFrom: { value: place(GAZA) },
@@ -321,19 +211,14 @@ export function createGlobe(
   const earth = new Group()
   scene.add(earth)
 
-  const tubes = routeTubes()
-  const spots = [GAZA, ...CITIES].map((city) => place(city).multiplyScalar(1.012))
-  const spotGeometry = new BufferGeometry()
-    .setAttribute("position", floats(spots.flatMap((p) => p.toArray()), 3))
-    .setAttribute("city", floats(spots.flatMap((_, i) => [i - 1, i ? delayOf(i - 1) : 0]), 2))
+  const gaza = place(GAZA).multiplyScalar(1.012)
+  const spot = new BufferGeometry().setAttribute("position", floats(gaza.toArray(), 3))
   // Back to front
   ;[
     new Mesh(new SphereGeometry(1, 96, 64), seaMaterial(shared)),
     new LineSegments(gridLines(), gridMaterial()),
     new Points(landPoints(), landMaterial(shared)),
-    new Mesh(tubes, routeMaterial(shared, true)),
-    new Mesh(tubes, routeMaterial(shared, false)),
-    new Points(spotGeometry, markerMaterial(shared)),
+    new Points(spot, markerMaterial(shared)),
   ].forEach((item, i) => {
     item.renderOrder = i
     item.frustumCulled = false
@@ -341,13 +226,11 @@ export function createGlobe(
   })
 
   let time = 0
-  let waveAt = 0.8
-  let story = 0
-  let [turn, tilt] = VIEWS[0]
-  let [goalTurn, goalTilt] = VIEWS[0]
+  let [turn, tilt] = VIEW
+  let [goalTurn, goalTilt] = VIEW
   let spin = 0
   let held = false
-  /** The visitor has turned the globe, so it stops following the story */
+  /** The visitor has turned the globe, so it stops swaying */
   let free = false
   let width = 1
   const pointer = { x: 0, y: 0 }
@@ -355,8 +238,8 @@ export function createGlobe(
   const probe = new Vector3()
   const toEye = new Vector3()
 
-  const label = (index: number): GlobeLabel => {
-    probe.copy(spots[index]).applyMatrix4(earth.matrixWorld)
+  const label = (): GlobeLabel => {
+    probe.copy(gaza).applyMatrix4(earth.matrixWorld)
     const visible = toEye.copy(camera.position).sub(probe).normalize().dot(probe) > 0.08
     probe.project(camera)
     return { x: ((probe.x + 1) / 2) * width, y: ((1 - probe.y) / 2) * width, visible }
@@ -370,14 +253,12 @@ export function createGlobe(
     update(dt, still) {
       time += dt
       if (still) {
-        // The finished picture: every route drawn, no wave
+        // The finished picture: no wave
         turn = goalTurn
         tilt = goalTilt
-        shared.uGrow.value = 9
         shared.uWave.value = 9
       } else {
-        shared.uGrow.value = Math.max(shared.uGrow.value, time - 0.9)
-        shared.uWave.value = Math.max(0, time - waveAt) * 1.15
+        shared.uWave.value = (Math.max(0, time - 0.8) % WAVE) * 1.15
         if (!held) {
           goalTurn += spin * dt
           spin *= Math.exp(-dt * 2.4)
@@ -390,13 +271,13 @@ export function createGlobe(
         lean.y += (pointer.y - lean.y) * 0.05
       }
       shared.uTime.value = time
-      // In towards Gaza first, then back out as the threads leave
+      // In towards Gaza first, then back out
       const near = still ? 0 : smooth(time / 0.9) * (1 - smooth((time - 0.9) / 2.6))
       camera.position.set(0, 0, DISTANCE * (1 - near * 0.13))
       earth.rotation.set((tilt + lean.y * 5) * RAD, (-turn + lean.x * 7) * RAD, 0)
       earth.updateMatrixWorld()
       camera.updateMatrixWorld()
-      onLabels?.(label(0), label(story || 1))
+      onLabel?.(label())
     },
   })
 
@@ -412,7 +293,6 @@ export function createGlobe(
       if (!held) {
         if (Math.hypot(dx, dy) < 4) return
         held = free = true
-        onTurn?.()
         canvas.setPointerCapture(e.pointerId)
       }
       const scale = 150 / width
@@ -441,23 +321,8 @@ export function createGlobe(
   window.addEventListener("pointercancel", up)
 
   return {
-    /** 0 is Gaza, 1 Lahore, 2 Nairobi. The light starts again from that city. */
-    setStory(index: number) {
-      if (index === story && !free) return
-      story = index
-      free = false
-      spin = 0
-      const [lon, lat] = VIEWS[index]
-      goalTurn = turn + ((((lon - turn) % 360) + 540) % 360) - 180
-      goalTilt = lat
-      shared.uActive.value = index ? index - 1 : -9
-      shared.uFrom.value.copy(place(index ? CITIES[index - 1] : GAZA))
-      waveAt = time + 0.5
-      stage.touch()
-    },
     rotate() {
       free = true
-      onTurn?.()
       spin = 0
       goalTurn += 65
       goalTilt = 12

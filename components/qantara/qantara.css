@@ -1,6 +1,6 @@
 /* What Tailwind cannot say about the Qantara page and its homepage section */
 
-/* The globe fills this box and its foot is cut off by the bridge. Routes may rise above it. */
+/* The globe fills this box and its foot is cut off by the bridge. */
 .qw {
   position: relative;
   aspect-ratio: 1 / 0.86;
@@ -48,12 +48,12 @@
   pointer-events: none;
   transition: opacity 0.35s;
 }
-.qw.is-live .qw-tag:not(.is-off, .is-behind) {
+.qw.is-live .qw-tag:not(.is-behind) {
   opacity: 1;
 }
 .qw-tag b {
   position: absolute;
-  left: 14px;
+  right: 20px;
   bottom: 12px;
   padding: 4px 11px;
   border-radius: 8px;
@@ -63,10 +63,6 @@
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
-}
-.qw-tag.is-home b {
-  left: auto;
-  right: 20px;
 }
 .qx-round {
   display: grid;

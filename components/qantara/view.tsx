@@ -37,7 +37,6 @@ export function QantaraView({ lang }: { lang: "en" | "ar" }) {
           copy={t}
           heading="h1"
           eager
-          withStory
           language={
             <Link
               href={t.other.href}
