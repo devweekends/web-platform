@@ -1,0 +1,27 @@
+"use client"
+
+import { useRef } from "react"
+
+import { RIBBON_ROWS, ribbonPattern } from "./cloth-pattern"
+import { useScene } from "./use-scene"
+
+import "./world.css"
+
+/** A tatreez border across the homepage panel, sewn in thread from the middle outwards */
+export function Ribbon() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const { scene } = useScene(canvas, async (el) => {
+    const { createCloth } = await import("./scenes/cloth-scene")
+    // As many stitches as fit this width at this height, with three spare rows of room
+    const cols = Math.max(24, Math.round((el.clientWidth / el.clientHeight) * (RIBBON_ROWS + 3)))
+    const cloth = createCloth(el, { cols, rows: RIBBON_ROWS, tones: ["#ac3224", "#1d5a47", "#d98a3d"], speed: cols / 6, swell: 0.5 })
+    cloth.sew(ribbonPattern(cols))
+    return cloth
+  })
+  return (
+    <div className={`qw-ribbon ${scene ? "is-live" : ""}`} aria-hidden="true">
+      <div className="qx-border" />
+      <canvas ref={canvas} />
+    </div>
+  )
+}
