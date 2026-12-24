@@ -48,7 +48,7 @@ export const linksProfile = {
 export const socialLinks: { platform: SocialPlatform; label: string; handle: string; url: string }[] = [
   { platform: "instagram", label: "Instagram", handle: "@devweekends", url: "https://www.instagram.com/devweekends/" },
   { platform: "youtube", label: "YouTube", handle: "@devweekends", url: "https://www.youtube.com/@devweekends" },
-  { platform: "linkedin", label: "LinkedIn", handle: "Dev Weekends", url: "https://www.linkedin.com/company/dev-weekends/" },
+  { platform: "linkedin", label: "LinkedIn", handle: "Dev Weekends", url: "https://www.linkedin.com/company/devweekends/" },
   { platform: "facebook", label: "Facebook", handle: "DevWeekends", url: "https://www.facebook.com/DevWeekends/" },
   { platform: "github", label: "GitHub", handle: "devweekends", url: "https://github.com/devweekends" },
   { platform: "discord", label: "Discord", handle: "Join the server", url: "https://discord.gg/Cy7Rgkf4Up" },

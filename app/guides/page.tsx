@@ -23,8 +23,7 @@ export type Guide = {
   readingTime?: string;
 };
 
-// Launch set of categories. Categories with zero guides still render a tab
-// with an empty state so the structure is visible as content grows.
+// Every category a guide can have. The page only shows a filter for those with guides.
 export const GUIDE_CATEGORIES = [
   "Career & Tech Roles",
   "Productivity & Habits",

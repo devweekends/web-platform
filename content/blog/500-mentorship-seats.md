@@ -4,7 +4,7 @@ date: "2026-12-07"
 category: "news"
 featured: true
 image: "/images/mentorship-500-seats.png"
-description: "Dev Weekends is opening 500 new mentorship seats. EdoraX and Pathment, our two platforms, are free for Dev Weekends learners. Apply before the seats fill."
+description: "Dev Weekends is opening 500 new mentorship seats. Edorax and Pathment, our two platforms, are free for Dev Weekends learners. Apply before the seats fill."
 cta:
   label: "Apply now"
   href: "https://app.pathment.me/w/devweekends/apply/la5lIlV1A8Q9"
@@ -14,7 +14,7 @@ We're opening 500 new seats for Dev Weekends Mentorship, giving more learners th
 
 And we've built two platforms to make this journey easier!
 
-**EdoraX:** Learn through guided courses and hands-on labs designed to help you develop real-world skills by doing.
+**Edorax:** Learn through guided courses and hands-on labs designed to help you develop real-world skills by doing.
 
 **Pathment:** Track your entire mentorship journey, from your very first task to your final milestone.
 

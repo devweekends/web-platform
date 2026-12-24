@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 
 type HeadlineMessage = {
   label: string
@@ -16,7 +16,7 @@ type HeadlineMessage = {
   tone?: 'dark' | 'qantara'
 }
 
-/** Where the application form for mentorship and EdoraX early access lives */
+/** Where the application form for mentorship and Edorax early access lives */
 const APPLY_URL = 'https://app.pathment.me/w/devweekends/apply/la5lIlV1A8Q9'
 
 // Add an entry here to show a banner. Leave the array empty to hide the bar.
@@ -34,8 +34,8 @@ const messages: HeadlineMessage[] = [
   },
   {
     label: 'New',
-    text: 'Get early access to EdoraX: guided courses and hands-on labs, free for Dev Weekends learners.',
-    shortText: 'Early access to EdoraX',
+    text: 'Get early access to Edorax: guided courses and hands-on labs, free for Dev Weekends learners.',
+    shortText: 'Early access to Edorax',
     href: '/blog/edorax-early-access',
     secondary: { label: 'Apply', href: APPLY_URL },
   },
@@ -76,7 +76,7 @@ function Row({
       // A message on its way out is not read and cannot be tabbed to
       aria-hidden={leaving || undefined}
       inert={leaving || undefined}
-      className="dw-headline-row absolute inset-x-4 flex items-center justify-center gap-3"
+      className="dw-headline-row absolute inset-x-6 flex items-center justify-center gap-3 sm:inset-x-4"
       style={{ animation: `${animation} ${SLIDE_MS}ms ease-out both` }}
     >
       <Link href={message.href} className="flex items-center justify-center gap-2">
@@ -112,6 +112,8 @@ export function HeadlineBar() {
   const [hovering, setHovering] = useState(false)
   const [focused, setFocused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  /** Set by the pause button, and stays until the visitor presses play */
+  const [paused, setPaused] = useState(false)
 
   const go = useCallback(
     (target: number, direction: Direction) => {
@@ -149,13 +151,13 @@ export function HeadlineBar() {
   // countdown starts again. It never runs while the bar is held, the tab is in
   // the background, or the visitor has asked for less motion.
   useEffect(() => {
-    if (!many || hovering || focused || reducedMotion) return
+    if (!many || paused || hovering || focused || reducedMotion) return
     const timer = window.setTimeout(() => {
       if (document.hidden) setState((s) => ({ ...s, epoch: s.epoch + 1 }))
       else next()
     }, ROTATE_EVERY_MS)
     return () => window.clearTimeout(timer)
-  }, [many, hovering, focused, reducedMotion, state.epoch, next])
+  }, [many, paused, hovering, focused, reducedMotion, state.epoch, next])
 
   if (count === 0) return null
 
@@ -187,7 +189,7 @@ export function HeadlineBar() {
         }`}
       />
       <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative flex min-h-10 items-center justify-center overflow-hidden py-2 text-center text-[11px] sm:text-sm font-semibold tracking-wide">
+        <div className="relative flex min-h-11 items-center justify-center overflow-hidden py-2 text-center text-[13px] sm:text-sm font-semibold tracking-wide">
           {leavingMessage && (
             <Row
               key={`leaving-${state.leaving}`}
@@ -215,6 +217,16 @@ export function HeadlineBar() {
 
           {/* From small screens up: the dots are buttons, beside the next arrow */}
           <div className="absolute inset-y-0 right-0 z-10 flex items-center">
+            {!reducedMotion && (
+              <button
+                type="button"
+                aria-label={paused ? 'Play announcements' : 'Pause announcements'}
+                onClick={() => setPaused((p) => !p)}
+                className={`dw-headline-control hidden h-full w-8 items-center justify-center text-white/80 transition-colors hover:text-white sm:flex ${focusRing}`}
+              >
+                {paused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
+              </button>
+            )}
             <div role="group" aria-label="Choose an announcement" className="hidden items-center sm:flex">
               {messages.map((message, index) => (
                 <button
@@ -245,11 +257,11 @@ export function HeadlineBar() {
           </div>
 
           {/* On phones there is no room beside the text for dots that are big enough to tap, so they only show where you are. The arrows do the moving. */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[3px] flex justify-center gap-1.5 sm:hidden">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[2px] flex justify-center gap-1.5 sm:hidden">
             {messages.map((message, index) => (
               <span
                 key={message.href}
-                className={`block h-[5px] rounded-full bg-white transition-all duration-300 ${index === state.active ? 'w-3' : 'w-[5px] opacity-45'}`}
+                className={`block h-1.5 rounded-full bg-white transition-all duration-300 ${index === state.active ? 'w-4' : 'w-1.5 opacity-60'}`}
               />
             ))}
           </div>

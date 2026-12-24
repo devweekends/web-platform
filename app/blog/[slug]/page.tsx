@@ -60,7 +60,7 @@ export default async function BlogPost({
 
   if (fileContent === undefined) {
     return (
-      <main className="bg-white">
+      <div className="bg-white">
         <div className={`${container} py-24 md:py-32`}>
           <Eyebrow>Blog</Eyebrow>
           <h1 className="mt-4 text-[clamp(32px,5vw,56px)] font-semibold leading-[1.05] tracking-[-0.04em]">
@@ -73,7 +73,7 @@ export default async function BlogPost({
             <Button href="/blog">Back to blog</Button>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -99,7 +99,7 @@ export default async function BlogPost({
   });
 
   return (
-    <main className="bg-white">
+    <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <script
         type="application/ld+json"
@@ -163,6 +163,6 @@ export default async function BlogPost({
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

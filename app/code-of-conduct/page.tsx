@@ -51,7 +51,7 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
 
 export default function CodeOfConductPage() {
   return (
-    <main>
+    <div>
       <PageHero
         title="Dev Weekends code of conduct"
         intro="Dev Weekends is for anyone who wants to learn software engineering. Everyone here should be able to ask a question, make a mistake and learn without being insulted or harassed. This applies to participants, mentors, organizers, speakers and sponsors, at our events and in our online spaces."
@@ -108,6 +108,6 @@ export default function CodeOfConductPage() {
           </p>
         </Part>
       </div>
-    </main>
+    </div>
   )
 }

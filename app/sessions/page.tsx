@@ -101,7 +101,7 @@ export default function SessionsPage() {
     }`
 
   return (
-    <main>
+    <div>
       <PageHero
         eyebrow="Sessions"
         title="Upcoming sessions."
@@ -243,6 +243,6 @@ export default function SessionsPage() {
           )}
         </div>
       </Section>
-    </main>
+    </div>
   )
 }

@@ -133,8 +133,9 @@ export default function MenteeRegisterPage() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm mb-2">Full Name *</label>
+                  <label htmlFor="dsoc-name" className="block font-bold text-sm mb-2">Full Name *</label>
                   <input
+                    id="dsoc-name"
                     type="text"
                     name="name"
                     value={formData.name}
@@ -145,8 +146,9 @@ export default function MenteeRegisterPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm mb-2">Username *</label>
+                  <label htmlFor="dsoc-username" className="block font-bold text-sm mb-2">Username *</label>
                   <input
+                    id="dsoc-username"
                     type="text"
                     name="username"
                     value={formData.username}
@@ -159,8 +161,9 @@ export default function MenteeRegisterPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm mb-2">Email *</label>
+                <label htmlFor="dsoc-email" className="block font-bold text-sm mb-2">Email *</label>
                 <input
+                  id="dsoc-email"
                   type="email"
                   name="email"
                   value={formData.email}
@@ -173,9 +176,10 @@ export default function MenteeRegisterPage() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm mb-2">Password *</label>
+                  <label htmlFor="dsoc-password" className="block font-bold text-sm mb-2">Password *</label>
                   <div className="relative">
                     <input
+                      id="dsoc-password"
                       type={showPassword ? "text" : "password"}
                       name="password"
                       value={formData.password}
@@ -186,6 +190,7 @@ export default function MenteeRegisterPage() {
                     />
                     <button
                       type="button"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                     >
@@ -194,8 +199,9 @@ export default function MenteeRegisterPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block font-bold text-sm mb-2">Confirm Password *</label>
+                  <label htmlFor="dsoc-confirmPassword" className="block font-bold text-sm mb-2">Confirm Password *</label>
                   <input
+                    id="dsoc-confirmPassword"
                     type="password"
                     name="confirmPassword"
                     value={formData.confirmPassword}
@@ -211,8 +217,9 @@ export default function MenteeRegisterPage() {
                 <h3 className="font-bold mb-4">Education (Optional)</h3>
                 <div className="grid md:grid-cols-3 gap-4">
                   <div className="md:col-span-2">
-                    <label className="block font-bold text-sm mb-2">University</label>
+                    <label htmlFor="dsoc-university" className="block font-bold text-sm mb-2">University</label>
                     <input
+                      id="dsoc-university"
                       type="text"
                       name="university"
                       value={formData.university}
@@ -222,8 +229,9 @@ export default function MenteeRegisterPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-sm mb-2">Graduation Year</label>
+                    <label htmlFor="dsoc-graduationYear" className="block font-bold text-sm mb-2">Graduation Year</label>
                     <select
+                      id="dsoc-graduationYear"
                       name="graduationYear"
                       value={formData.graduationYear}
                       onChange={handleChange}
@@ -242,8 +250,9 @@ export default function MenteeRegisterPage() {
                 <h3 className="font-bold mb-4">Profile Links (Optional)</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-bold text-sm mb-2">GitHub</label>
+                    <label htmlFor="dsoc-github" className="block font-bold text-sm mb-2">GitHub</label>
                     <input
+                      id="dsoc-github"
                       type="url"
                       name="github"
                       value={formData.github}
@@ -253,8 +262,9 @@ export default function MenteeRegisterPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-sm mb-2">LinkedIn</label>
+                    <label htmlFor="dsoc-linkedin" className="block font-bold text-sm mb-2">LinkedIn</label>
                     <input
+                      id="dsoc-linkedin"
                       type="url"
                       name="linkedin"
                       value={formData.linkedin}
@@ -265,8 +275,9 @@ export default function MenteeRegisterPage() {
                   </div>
                 </div>
                 <div className="mt-4">
-                  <label className="block font-bold text-sm mb-2">Discord Username</label>
+                  <label htmlFor="dsoc-discordUsername" className="block font-bold text-sm mb-2">Discord Username</label>
                   <input
+                    id="dsoc-discordUsername"
                     type="text"
                     name="discordUsername"
                     value={formData.discordUsername}
@@ -278,8 +289,9 @@ export default function MenteeRegisterPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm mb-2">Skills</label>
+                <label htmlFor="dsoc-skills" className="block font-bold text-sm mb-2">Skills</label>
                 <input
+                  id="dsoc-skills"
                   type="text"
                   name="skills"
                   value={formData.skills}
@@ -290,8 +302,9 @@ export default function MenteeRegisterPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm mb-2">Bio</label>
+                <label htmlFor="dsoc-bio" className="block font-bold text-sm mb-2">Bio</label>
                 <textarea
+                  id="dsoc-bio"
                   name="bio"
                   value={formData.bio}
                   onChange={handleChange}

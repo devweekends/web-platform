@@ -34,7 +34,7 @@ const covers = [
 
 export default function FYPRoadshowPage() {
   return (
-    <main>
+    <div>
       <PageHero
         eyebrow="Final year project (FYP) roadshow"
         title="Build an FYP worth showing after graduation."
@@ -88,6 +88,6 @@ export default function FYPRoadshowPage() {
           </div>
         </div>
       </Panel>
-    </main>
+    </div>
   )
 }
