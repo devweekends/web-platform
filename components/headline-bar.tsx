@@ -26,12 +26,11 @@ const APPLY_URL = 'https://app.pathment.me/w/devweekends/apply/la5lIlV1A8Q9'
 //   { label: 'Fellowship', text: 'Fellowship 2026 applications are now closed. See what comes next and how to stay involved.', href: '/blog/fellowship-2026-next-steps' }
 const messages: HeadlineMessage[] = [
   {
-    label: 'Live now',
-    text: 'Qantara, the Palestinian AI Fellowship, is live. Applications are open. We are proud to be a partner.',
-    shortText: 'Qantara is live. Apply now!',
-    href: '/qantara',
-    secondary: { label: 'Apply', href: 'https://empactus.org.uk/qantara-the-palestinian-ai-fellowship/' },
-    tone: 'qantara',
+    label: 'Now open',
+    text: '500 free mentorship seats are open. Apply before all 500 spots are filled.',
+    shortText: '500 free mentorship seats',
+    href: '/blog/500-mentorship-seats',
+    secondary: { label: 'Apply', href: APPLY_URL },
   },
   {
     label: 'New',
@@ -41,11 +40,11 @@ const messages: HeadlineMessage[] = [
     secondary: { label: 'Apply', href: APPLY_URL },
   },
   {
-    label: 'Now open',
-    text: '500 new mentorship seats are open. Apply before all 500 spots are filled.',
-    shortText: '500 mentorship seats are open',
-    href: '/blog/500-mentorship-seats',
-    secondary: { label: 'Apply', href: APPLY_URL },
+    label: 'Update',
+    text: 'Qantara, the Palestinian AI Fellowship: selection is under way. We are proud to be a partner.',
+    shortText: 'Qantara: selection is under way',
+    href: '/qantara',
+    tone: 'qantara',
   },
 ]
 

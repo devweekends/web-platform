@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Rocket, ArrowLeft, CheckCircle } from "lucide-react";
 import "../../styles.css";
 import DSOCNavbar from "../../components/DSOCNavbar";
+import ClosedNotice from "../../components/ClosedNotice";
 
 export default function MenteeRegisterPage() {
   const router = useRouter();
@@ -109,6 +110,8 @@ export default function MenteeRegisterPage() {
             <ArrowLeft className="w-4 h-4" />
             Back to DSOC
           </Link>
+
+          <ClosedNotice />
 
           <div className="neo-brutal-card p-8">
             <div className="text-center mb-8">

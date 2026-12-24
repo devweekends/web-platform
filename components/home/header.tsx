@@ -113,8 +113,8 @@ function GetInvolvedPanel({ onNavigate }: { onNavigate: () => void }) {
     <>
       <div className="flex flex-col gap-2.5 bg-[#0A0A0A] p-6 text-white">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A3A3A3]">Join the community</p>
-        <p className="text-xl font-semibold tracking-[-0.02em]">30,000+ engineers, one Discord away.</p>
-        <p className="text-sm leading-[1.55] text-[#C7C7C7]">Sessions, circles, opportunities and people who have done it before.</p>
+        <p className="text-xl font-semibold tracking-[-0.02em]">30,000+ engineers across all our channels.</p>
+        <p className="text-sm leading-[1.55] text-[#C7C7C7]">Discord is home: sessions, circles, opportunities and people who have done it before.</p>
         <SmartLink
           href={LINKS.discord}
           onClick={onNavigate}

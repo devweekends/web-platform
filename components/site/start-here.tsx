@@ -116,7 +116,7 @@ export function StartHere() {
                   ))}
                 </ul>
                 <p className="mt-4 text-sm leading-[1.55] text-[#5C5C5C]">
-                  Fellowship and DSOC run in seasons. Closed programs show what is next. Everything else is open all year.
+                  Closed programs run in seasons, and their pages say what comes next.
                 </p>
               </>
             ) : (

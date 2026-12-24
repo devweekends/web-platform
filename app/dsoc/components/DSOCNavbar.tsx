@@ -19,6 +19,7 @@ import {
   LogOut
 } from "lucide-react";
 import { HeadlineBar } from "@/components/headline-bar";
+import { APPLICATIONS_OPEN } from "../season";
 
 const DISCORD_URL = "https://discord.com/invite/Cy7Rgkf4Up";
 
@@ -172,10 +173,12 @@ export default function DSOCNavbar() {
                     <ItemIcon><Star className="h-4 w-4" /></ItemIcon>
                     <ItemText title="Beginner Friendly" hint="Perfect for first-timers" />
                   </Link>
-                  <Link href="/dsoc/projects?status=open" className={dropdownItem} onClick={() => setExploreOpen(false)}>
-                    <ItemIcon><Zap className="h-4 w-4" /></ItemIcon>
-                    <ItemText title="Open Now" hint="Accepting applications" />
-                  </Link>
+                  {APPLICATIONS_OPEN && (
+                    <Link href="/dsoc/projects?status=open" className={dropdownItem} onClick={() => setExploreOpen(false)}>
+                      <ItemIcon><Zap className="h-4 w-4" /></ItemIcon>
+                      <ItemText title="Open Now" hint="Accepting applications" />
+                    </Link>
+                  )}
                   <div className="my-2 border-t border-[#E6E6E6]" />
                   <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className={dropdownItem}>
                     <ItemIcon><MessageCircle className="h-4 w-4" /></ItemIcon>
@@ -226,10 +229,12 @@ export default function DSOCNavbar() {
                     </>
                   ) : (
                     <>
-                      <Link href="/dsoc/register/mentee" className={dropdownItem} onClick={() => setJoinOpen(false)}>
-                        <ItemIcon><Rocket className="h-4 w-4" /></ItemIcon>
-                        <ItemText title="Apply as Mentee" hint="Start your journey" />
-                      </Link>
+                      {APPLICATIONS_OPEN && (
+                        <Link href="/dsoc/register/mentee" className={dropdownItem} onClick={() => setJoinOpen(false)}>
+                          <ItemIcon><Rocket className="h-4 w-4" /></ItemIcon>
+                          <ItemText title="Apply as Mentee" hint="Start your journey" />
+                        </Link>
+                      )}
                       <Link href="/dsoc/register/mentor" className={dropdownItem} onClick={() => setJoinOpen(false)}>
                         <ItemIcon><Users className="h-4 w-4" /></ItemIcon>
                         <ItemText title="Become a Mentor" hint="Guide the next generation" />
@@ -249,7 +254,7 @@ export default function DSOCNavbar() {
           {/* Account actions */}
           <div className="hidden items-center gap-2 lg:flex">
             <Link
-              href="/team"
+              href="/"
               className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] text-[#404040] transition-colors hover:bg-[#F7F7F7] hover:text-black"
               title="Dev Weekends"
               aria-label="Dev Weekends"
@@ -273,9 +278,15 @@ export default function DSOCNavbar() {
                   <LogIn aria-hidden="true" className="h-4 w-4" />
                   Login
                 </Link>
-                <Link href="/dsoc/register/mentee" className={primaryButton}>
-                  Apply Now
-                </Link>
+                {APPLICATIONS_OPEN ? (
+                  <Link href="/dsoc/register/mentee" className={primaryButton}>
+                    Apply Now
+                  </Link>
+                ) : (
+                  <span className="inline-flex min-h-11 items-center whitespace-nowrap rounded-[10px] border border-[#D4D4D4] px-4 text-[15px] font-semibold text-[#5C5C5C]">
+                    Applications closed
+                  </span>
+                )}
               </>
             ) : null}
           </div>
@@ -296,7 +307,7 @@ export default function DSOCNavbar() {
         {isOpen && (
           <div className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-[#E6E6E6] bg-white lg:hidden">
             <nav aria-label="DSOC mobile" className="flex flex-col px-6 py-2 text-[17px] font-medium">
-              <Link href="/team" className={mobileLink} onClick={() => setIsOpen(false)}>
+              <Link href="/" className={mobileLink} onClick={() => setIsOpen(false)}>
                 <Home aria-hidden="true" className="h-5 w-5" /> Dev Weekends
               </Link>
               <Link href="/dsoc/projects" className={mobileLink} onClick={() => setIsOpen(false)}>
@@ -323,9 +334,15 @@ export default function DSOCNavbar() {
                 </>
               ) : sessionChecked ? (
                 <>
-                  <Link href="/dsoc/register/mentee" className={mobileLink} onClick={() => setIsOpen(false)}>
-                    <Rocket aria-hidden="true" className="h-5 w-5" /> Apply as Mentee
-                  </Link>
+                  {APPLICATIONS_OPEN ? (
+                    <Link href="/dsoc/register/mentee" className={mobileLink} onClick={() => setIsOpen(false)}>
+                      <Rocket aria-hidden="true" className="h-5 w-5" /> Apply as Mentee
+                    </Link>
+                  ) : (
+                    <p className={`${mobileLink} text-[#5C5C5C]`}>
+                      <Rocket aria-hidden="true" className="h-5 w-5" /> Applications closed
+                    </p>
+                  )}
                   <Link href="/dsoc/register/mentor" className={mobileLink} onClick={() => setIsOpen(false)}>
                     <Users aria-hidden="true" className="h-5 w-5" /> Become a Mentor
                   </Link>

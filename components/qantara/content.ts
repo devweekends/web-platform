@@ -10,7 +10,8 @@ const en = {
   nav: { program: "Program", journey: "Curriculum", pay: "Pay it forward", faq: "FAQ" },
   pause: "Pause motion",
   play: "Play motion",
-  apply: "Apply with EmpactUs",
+  status: "Selection is under way. EmpactUs shares any news about applications on its own page.",
+  partnerPage: "Qantara at EmpactUs",
   share: "Share on WhatsApp",
 
   place: "Gaza, Palestine",
@@ -88,7 +89,7 @@ const en = {
     { value: "30", label: "countries" },
   ],
 
-  applyKicker: "How to apply",
+  applyKicker: "How selection works",
   applyTitle: "Is Qantara for you?",
   applyText:
     "You live in Gaza, are 18 to 30 years old and can hold a conversation in English. You’re a student or early in your engineering career, and you can commit to the full six months. Self-taught engineers are welcome.",
@@ -106,8 +107,7 @@ const en = {
   ],
 
   faqKicker: "FAQ",
-  faqTitle: "Before you apply",
-  faqMore: "Qantara at EmpactUs",
+  faqTitle: "Good to know",
   faqs: [
     {
       q: "What does the fellowship cover?",
@@ -131,8 +131,8 @@ const en = {
       a: "No. You’ll build a portfolio and meet employers at the career fair. Each employer makes its own hiring decisions.",
     },
     {
-      q: "Where can I check application dates?",
-      a: "Use the EmpactUs application page for current availability and deadlines. EmpactUs also handles questions about selection and eligibility.",
+      q: "Can I still apply?",
+      a: "Selection is under way. Check the Qantara page at EmpactUs for any news about applications. EmpactUs also handles questions about selection and eligibility.",
     },
   ],
 
@@ -152,7 +152,8 @@ const ar: QantaraCopy = {
   nav: { program: "البرنامج", journey: "المنهج", pay: "مرّر العطاء", faq: "الأسئلة الشائعة" },
   pause: "إيقاف الحركة",
   play: "تشغيل الحركة",
-  apply: "التقديم عبر إمباكت أس",
+  status: "عملية الاختيار جارية الآن. تنشر إمباكت أس أي مستجدات عن التقديم على صفحتها.",
+  partnerPage: "صفحة قنطرة لدى إمباكت أس",
   share: "شارك عبر واتساب",
 
   place: "غزة، فلسطين",
@@ -227,7 +228,7 @@ const ar: QantaraCopy = {
     { value: "30", label: "دولة" },
   ],
 
-  applyKicker: "طريقة التقديم",
+  applyKicker: "كيف تتم عملية الاختيار",
   applyTitle: "هل قنطرة مناسبة لك؟",
   applyText:
     "إذا كنت تعيش في غزة، وعمرك بين 18 و30 عامًا، وتستطيع إجراء محادثة بالإنجليزية، وكنت طالبًا أو في بداية مسيرتك الهندسية وقادرًا على الالتزام بالأشهر الستة، فقنطرة لك. ونرحب بك حتى لو تعلمت بنفسك.",
@@ -242,8 +243,7 @@ const ar: QantaraCopy = {
   ],
 
   faqKicker: "الأسئلة الشائعة",
-  faqTitle: "قبل أن تتقدم",
-  faqMore: "صفحة قنطرة لدى إمباكت أس",
+  faqTitle: "معلومات تهمك",
   faqs: [
     {
       q: "ماذا تغطي الزمالة؟",
@@ -267,8 +267,8 @@ const ar: QantaraCopy = {
       a: "لا. ستبني ملف أعمال وتلتقي بأصحاب العمل في معرض التوظيف. يتخذ كل صاحب عمل قراراته بنفسه.",
     },
     {
-      q: "أين أجد مواعيد التقديم؟",
-      a: "راجع صفحة التقديم لدى إمباكت أس لمعرفة المواعيد الحالية. تتولى إمباكت أس أيضًا الإجابة عن أسئلة الأهلية والاختيار.",
+      q: "هل ما زال بإمكاني التقديم؟",
+      a: "عملية الاختيار جارية الآن. راجع صفحة قنطرة لدى إمباكت أس لمعرفة أي مستجدات عن التقديم. تتولى إمباكت أس أيضًا الإجابة عن أسئلة الأهلية والاختيار.",
     },
   ],
 

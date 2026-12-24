@@ -41,7 +41,8 @@ export function CountUp({ value, duration = 1200 }: { value: string; duration?: 
         observer.disconnect()
         const start = performance.now()
         const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / duration)
+          // A frame's timestamp can be a little earlier than `start`, which would count below zero
+          const t = Math.min(1, Math.max(0, (now - start) / duration))
           const eased = 1 - Math.pow(1 - t, 3)
           el.textContent = t < 1 ? format(target * eased) : value
           if (t < 1) frame = requestAnimationFrame(tick)

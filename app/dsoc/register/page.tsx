@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Rocket, Users, ArrowLeft } from "lucide-react";
 import "../styles.css";
 import DSOCNavbar from "../components/DSOCNavbar";
+import ClosedNotice from "../components/ClosedNotice";
 
 export default function RegisterPage() {
   return (
@@ -19,6 +20,8 @@ export default function RegisterPage() {
             <ArrowLeft className="w-4 h-4" />
             Back to DSOC
           </Link>
+
+          <ClosedNotice />
 
           <div className="neo-brutal-card p-8 text-center">
             <h1 className="text-3xl font-black mb-2">Join DSOC</h1>
