@@ -19,6 +19,7 @@ export function World({
   city,
   story = 0,
   eager = false,
+  dark = false,
   children,
 }: {
   /** What the globe shows, for screen readers */
@@ -30,6 +31,8 @@ export function World({
   city?: string
   story?: number
   eager?: boolean
+  /** For a dark panel: the rings and small stars around the globe turn light */
+  dark?: boolean
   children: ReactNode
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -52,7 +55,7 @@ export function World({
   useEffect(() => scene?.setStory(story), [scene, story])
 
   return (
-    <div className={`qw ${scene ? "is-live" : ""}`}>
+    <div className={`qw ${dark ? "is-dark" : ""} ${scene ? "is-live" : ""}`}>
       <Orbit />
       <div className="qw-globe" dir="ltr">
         {/* eslint-disable-next-line @next/next/no-img-element */}

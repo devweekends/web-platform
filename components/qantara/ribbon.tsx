@@ -14,7 +14,7 @@ export function Ribbon() {
     const { createCloth } = await import("./scenes/cloth-scene")
     // As many stitches as this width needs at this height, and some more so the ends stay out of sight
     const cols = Math.round((el.clientWidth / el.clientHeight) * (RIBBON_ROWS + 3)) + 24
-    const cloth = createCloth(el, { cols, rows: RIBBON_ROWS, tones: ["#ac3224", "#1d5a47", "#d98a3d"], speed: cols / 6, swell: 0.5 })
+    const cloth = createCloth(el, { cols, rows: RIBBON_ROWS, tones: ["#f8e8c1", "#ff8a66", "#ffcf85"], speed: cols / 6, swell: 0.5 })
     cloth.sew(ribbonPattern(cols))
     return cloth
   })

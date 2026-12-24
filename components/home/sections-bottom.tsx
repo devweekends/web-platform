@@ -28,27 +28,27 @@ export function Qantara() {
   ]
   return (
     <section id="qantara" className="px-3 pt-4 sm:px-6 sm:pt-6">
-      <MotionRoot className="relative mx-auto max-w-[1392px] overflow-hidden rounded-[22px] bg-[#FAF6ED] text-[#112F27]">
+      <MotionRoot className="relative mx-auto max-w-[1392px] overflow-hidden rounded-[22px] bg-[linear-gradient(135deg,#0a4a1d_0%,#007622_100%)] text-white">
         <div className="mx-auto grid max-w-[1200px] items-center gap-6 px-5 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[46%_54%] lg:gap-0">
           <div className="relative z-10 min-w-0">
-            <p className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#53685E]">
-              <span aria-hidden="true" className="h-[3px] w-8 bg-[#AC3224]" />A program we are proud of
+            <p className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#CDE8D4]">
+              <span aria-hidden="true" className="h-[3px] w-8 bg-[#F80000]" />A program we are proud of
             </p>
             <h2 data-reveal className="mt-3 text-[clamp(38px,5.6vw,80px)] font-semibold leading-none tracking-[-0.045em]">
               Qantara
-              <span className="mt-3 block text-[0.5em] leading-[1.1] tracking-[-0.035em] text-[#AC3224]">The Palestinian AI Fellowship.</span>
+              <span className="mt-3 block text-[0.5em] leading-[1.1] tracking-[-0.035em] text-[#CDE8D4]">The Palestinian AI Fellowship.</span>
             </h2>
-            <p className="mt-5 max-w-[50ch] text-[16px] leading-[1.55] text-[#3F544B] sm:mt-6 sm:text-[19px] sm:leading-[1.65]">
+            <p className="mt-5 max-w-[50ch] text-[16px] leading-[1.55] text-[#E3F1E7] sm:mt-6 sm:text-[19px] sm:leading-[1.65]">
               Talent isn&apos;t the missing piece. The bridge is. A fully funded, six-month fellowship for Palestinian youth, with real
               mentors, real training and a path to a global career.
             </p>
-            <p className="mt-3 text-[15px] text-[#53685E] sm:mt-4">
+            <p className="mt-3 text-[15px] text-[#CDE8D4] sm:mt-4">
               In partnership with{" "}
               <a
                 href="https://empactus.org.uk"
                 target="_blank"
                 rel="noopener"
-                className="font-semibold text-[#112F27] underline underline-offset-4"
+                className="font-semibold text-white underline underline-offset-4"
               >
                 EmpactUs
               </a>
@@ -57,19 +57,19 @@ export function Qantara() {
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <SmartLink
                 href={LINKS.qantara}
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#AC3224] px-[26px] py-4 text-base font-semibold text-white transition-colors hover:bg-[#882419] sm:w-auto"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-white px-[26px] py-4 text-base font-semibold text-[#0A4A1D] transition-colors hover:bg-[#E3F1E7] sm:w-auto"
               >
                 Learn more and apply <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </SmartLink>
               <SmartLink
                 href="/qantara"
-                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl border border-[#112F27]/30 px-[26px] py-4 text-base font-semibold transition-colors hover:bg-[#112F27] hover:text-[#FAF6ED] sm:w-auto"
+                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl border border-white/40 px-[26px] py-4 text-base font-semibold transition-colors hover:bg-white/10 sm:w-auto"
               >
                 Our Qantara page
               </SmartLink>
             </div>
           </div>
-          <World label="A globe with Gaza marked. Lines of light run from Gaza to cities on every continent." rotate="Rotate the globe" home="Gaza">
+          <World dark label="A globe with Gaza marked. Lines of light run from Gaza to cities on every continent." rotate="Rotate the globe" home="Gaza">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/qantara/fellows.svg" alt="" width={720} height={660} loading="lazy" decoding="async" className="qw-fellows" />
             <div className="qw-pause">
@@ -79,9 +79,9 @@ export function Qantara() {
         </div>
         <ol className="mx-auto mt-10 grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-7 px-5 sm:mt-14 sm:px-6 lg:grid-cols-4">
           {stages.map((stage) => (
-            <li key={stage.name} data-reveal className="border-t border-[#112F27]/25 pt-4">
+            <li key={stage.name} data-reveal className="border-t border-white/30 pt-4">
               <span className="block text-base font-semibold leading-snug sm:text-lg">{stage.name}</span>
-              <span className="mt-1 block text-sm leading-[1.5] text-[#53685E] sm:text-[15px]">{stage.text}</span>
+              <span className="mt-1 block text-sm leading-[1.5] text-[#CDE8D4] sm:text-[15px]">{stage.text}</span>
             </li>
           ))}
         </ol>
@@ -89,15 +89,15 @@ export function Qantara() {
           <Ribbon />
         </div>
         <div className="mx-auto max-w-[1200px] px-5 pb-8 pt-7 sm:px-6 sm:pb-14 sm:pt-9">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#53685E]">Partners on Qantara</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#CDE8D4]">Partners on Qantara</p>
           <ul className="mt-4 grid grid-cols-3 gap-2 sm:mt-5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
             {qantaraPartners.map((partner) => (
               <li key={partner.name} data-reveal>
                 <SmartLink
                   href={partner.href}
                   aria-label={partner.name}
-                  className="group flex h-12 min-w-0 items-center justify-center overflow-hidden rounded-xl border border-[#112F27]/15 bg-white px-2 text-[13px] font-semibold transition-colors duration-200 hover:border-[#112F27]/60 sm:h-14 sm:min-w-[120px] sm:px-5 sm:text-[15px]"
-                  fallbackClassName="flex h-12 min-w-0 items-center justify-center rounded-xl border border-[#112F27]/15 bg-white px-2 text-[13px] font-semibold sm:h-14 sm:min-w-[120px] sm:px-5 sm:text-[15px]"
+                  className="group flex h-12 min-w-0 items-center justify-center overflow-hidden rounded-xl bg-white text-[#0A4A1D] px-2 text-[13px] font-semibold transition duration-200 hover:ring-2 hover:ring-white/70 sm:h-14 sm:min-w-[120px] sm:px-5 sm:text-[15px]"
+                  fallbackClassName="flex h-12 min-w-0 items-center justify-center rounded-xl bg-white text-[#0A4A1D] px-2 text-[13px] font-semibold sm:h-14 sm:min-w-[120px] sm:px-5 sm:text-[15px]"
                 >
                   <LogoMark org={partner} muted={false} compact />
                 </SmartLink>

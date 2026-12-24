@@ -115,6 +115,13 @@
   height: 24px;
 }
 
+.is-dark .qw-orbit g {
+  stroke: #e3f1e7;
+}
+.is-dark .qw-orbit path {
+  stroke: none;
+  fill: #ffe3a3;
+}
 .qw-ring {
   transform-origin: 360px 309px;
   animation: qw-turn 160s linear infinite;
@@ -205,6 +212,8 @@
   inset: 0;
   height: auto;
   margin: 0;
+  /* The flat border is red and green; here it stands on dark green */
+  filter: brightness(0) invert(0.92);
   transition: opacity 0.4s;
 }
 .qw-ribbon canvas {
