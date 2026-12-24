@@ -6,8 +6,6 @@ const en = {
   lang: "en" as "en" | "ar",
   dir: "ltr" as "ltr" | "rtl",
   other: { label: "العربية", href: "/qantara/ar", lang: "ar" },
-  navLabel: "On this page",
-  nav: { program: "Program", journey: "Curriculum", pay: "Pay it forward", faq: "FAQ" },
   pause: "Pause motion",
   play: "Play motion",
   status: "Selection is under way. EmpactUs shares any news about applications on its own page.",
@@ -15,12 +13,13 @@ const en = {
   share: "Share on WhatsApp",
 
   place: "Gaza, Palestine",
-  name: "Qantara",
-  title: "The Palestinian AI Fellowship",
-  intro:
-    "Thirty fellows in Gaza spend six months building AI projects with Dev Weekends mentors. The software they share and the people they teach can carry that work around the world.",
+  name: "Qantara.",
+  title: "The Palestinian AI Fellowship.",
+  intro: "Qantara means bridge. Thirty fellows in Gaza spend six months building AI projects with Dev Weekends mentors, fully funded.",
   seeCurriculum: "See the curriculum",
   globe: "A globe with Gaza marked. Lines of light run from Gaza to cities on every continent.",
+  nameOther: "قنطرة",
+  bridge: "30 bars, one for each fellow. The pattern below is from the keffiyeh: olive leaves and a fishing net.",
   rotate: "Rotate the globe",
 
   storyKicker: "How one project could travel",
@@ -31,17 +30,17 @@ const en = {
   ],
   storyNote: "An example to show the idea, not a project that exists yet.",
 
-  perksKicker: "Fully funded for 30 fellows",
-  perksTitle: "What’s covered",
+  perksKicker: "Fully funded",
+  perksTitle: "What’s covered.",
   perks: [
-    { title: "$300 a month", text: "A monthly stipend for all six months." },
-    { title: "A laptop", text: "If you don’t have a computer, the fellowship can provide one." },
-    { title: "A workspace", text: "A place to build with electricity and internet access." },
-    { title: "Free mentorship", text: "Dev Weekends engineers teach and review your projects. It costs $0 to join." },
+    { big: "$300", title: "Every month", text: "A stipend for all six months." },
+    { big: "$0", title: "To join", text: "Dev Weekends engineers teach and review your projects for free." },
+    { big: "1", title: "Laptop", text: "If you don’t have a computer, the fellowship can provide one." },
+    { big: "30", title: "Fellows", text: "One cohort, with a workspace that has electricity and internet access." },
   ],
 
   journeyKicker: "Curriculum",
-  journeyTitle: "Six months of building",
+  journeyTitle: "Six months of building.",
   journeyText: "Meet in a small mentor group each week, join a live session on Saturday and submit work for review.",
   month: "Month",
   months: [
@@ -70,17 +69,21 @@ const en = {
       text: "Practice interviews, refine your CV and LinkedIn profile and present your project at a virtual career fair.",
     },
   ],
-  loomNote: "Choose a month to sew its tatreez pattern.",
+  stitchNote: "Each month has its own tatreez pattern, the cross stitch Palestinian women have passed down for generations.",
 
   payKicker: "Pay it forward",
-  payTitle: "Who will you help across?",
-  payText:
-    "Qantara means bridge. When you’re ready, help two or three other learners take the next step. Review a pull request, debug a project together or run a mock interview.",
-  payChoice: "Learners helped by each mentor",
-  payReach: ["30 fellows could reach ", " new learners", " over two generations."],
-  payNote: "This is an illustration of what could happen if each learner goes on to mentor others. It is not a result.",
-  payGroups: ["Fellows", "New learners", "Next generation"],
-  payHint: "Point at any fellow to follow the people they help.",
+  payTitle: "Cross the bridge.",
+  payTitleMore: "Bring others with you.",
+  payText: "There is no fee and nothing to repay. When you’re ready, help two or three other learners: review a pull request, debug a project together or run a mock interview.",
+  payGroups: [
+    { title: "1 fellow", text: "learns with a mentor" },
+    { title: "3 learners", text: "helped by that fellow" },
+    { title: "9 more", text: "helped by those learners" },
+  ],
+  payNote: "An example of what could happen, not a result.",
+
+  photoAlt: "Engineers working together at a Dev Weekends session",
+  photoCaption: "A Dev Weekends community session.",
 
   communityText: "Your mentors come from Dev Weekends, a free, international community of engineers. These numbers cover all our programs.",
   community: [
@@ -107,7 +110,7 @@ const en = {
   ],
 
   faqKicker: "FAQ",
-  faqTitle: "Good to know",
+  faqTitle: "Good to know.",
   faqs: [
     {
       q: "What does the fellowship cover?",
@@ -148,8 +151,6 @@ const ar: QantaraCopy = {
   lang: "ar",
   dir: "rtl",
   other: { label: "English", href: "/qantara", lang: "en" },
-  navLabel: "في هذه الصفحة",
-  nav: { program: "البرنامج", journey: "المنهج", pay: "مرّر العطاء", faq: "الأسئلة الشائعة" },
   pause: "إيقاف الحركة",
   play: "تشغيل الحركة",
   status: "عملية الاختيار جارية الآن. تنشر إمباكت أس أي مستجدات عن التقديم على صفحتها.",
@@ -159,10 +160,11 @@ const ar: QantaraCopy = {
   place: "غزة، فلسطين",
   name: "قنطرة",
   title: "زمالة فلسطينية للذكاء الاصطناعي",
-  intro:
-    "يبني ثلاثون زميلًا وزميلة في غزة مشاريع ذكاء اصطناعي على مدى ستة أشهر مع مرشدين من ديف ويكندز. ومن خلال مشاركة البرمجيات وتعليم الآخرين، يمكن أن يصل أثر عملهم إلى أنحاء العالم.",
+  intro: "القنطرة جسر. يبني ثلاثون زميلًا وزميلة في غزة مشاريع ذكاء اصطناعي على مدى ستة أشهر مع مرشدين من ديف ويكندز، بتمويل كامل.",
   seeCurriculum: "استكشف المنهج",
   globe: "كرة أرضية عليها موقع غزة، وخطوط من الضوء تمتد من غزة إلى مدن في كل القارات.",
+  nameOther: "Qantara",
+  bridge: "30 عمودًا، عمود لكل زميل وزميلة. والنقشة في الأسفل من الكوفية: أوراق الزيتون وشبكة الصيد.",
   rotate: "تدوير الكرة الأرضية",
 
   storyKicker: "كيف يمكن لمشروع واحد أن يعبر الحدود؟",
@@ -173,13 +175,13 @@ const ar: QantaraCopy = {
   ],
   storyNote: "مثال لتوضيح الفكرة، وليس مشروعًا قائمًا بعد.",
 
-  perksKicker: "تمويل كامل لثلاثين زميلًا وزميلة",
+  perksKicker: "تمويل كامل",
   perksTitle: "ماذا توفر لك الزمالة؟",
   perks: [
-    { title: "300 دولار شهريًا", text: "مخصص شهري طوال الأشهر الستة." },
-    { title: "حاسوب محمول", text: "يمكن للزمالة توفير حاسوب لك إذا لم يكن لديك واحد." },
-    { title: "مساحة عمل", text: "مكان للعمل تتوفر فيه الكهرباء والإنترنت." },
-    { title: "إرشاد مجاني", text: "يدرّسك مهندسو ديف ويكندز ويراجعون مشاريعك. الانضمام مجاني بالكامل." },
+    { big: "$300", title: "كل شهر", text: "مخصص شهري طوال الأشهر الستة." },
+    { big: "$0", title: "للانضمام", text: "يدرّسك مهندسو ديف ويكندز ويراجعون مشاريعك مجانًا." },
+    { big: "1", title: "حاسوب محمول", text: "يمكن للزمالة توفير حاسوب لك إذا لم يكن لديك واحد." },
+    { big: "30", title: "زميلًا وزميلة", text: "دفعة واحدة، مع مساحة عمل تتوفر فيها الكهرباء والإنترنت." },
   ],
 
   journeyKicker: "المنهج",
@@ -209,17 +211,21 @@ const ar: QantaraCopy = {
       text: "تدرّب على المقابلات وحسّن سيرتك الذاتية وصفحتك على لينكدإن، ثم اعرض مشروعك في معرض توظيف افتراضي.",
     },
   ],
-  loomNote: "اختر شهرًا لتُطرَّز نقشته من التطريز الفلسطيني.",
+  stitchNote: "لكل شهر نقشة من التطريز الفلسطيني الذي تتوارثه النساء جيلًا بعد جيل.",
 
   payKicker: "مرّر العطاء",
-  payTitle: "من ستساعده على العبور؟",
-  payText:
-    "القنطرة جسر. حين تكون مستعدًا، ساعد اثنين أو ثلاثة ممّن يأتون بعدك. راجع شيفرتهم أو ساعدهم في حلّ مشكلة برمجية أو تدرّب معهم على مقابلة عمل.",
-  payChoice: "عدد المتعلمين الذين يساعدهم كل مرشد",
-  payReach: ["قد يصل أثر 30 زميلًا وزميلة إلى ", " متعلمًا جديدًا", " خلال جيلين."],
-  payNote: "هذا رسم توضيحي لما قد يحدث إذا ساعد كل متعلم غيره لاحقًا، وليس نتيجة محققة.",
-  payGroups: ["زملاء", "متعلمون جدد", "الجيل التالي"],
-  payHint: "أشر إلى أي زميل لتتبع من يساعدهم.",
+  payTitle: "اعبر القنطرة.",
+  payTitleMore: "وساعد غيرك على العبور.",
+  payText: "لا توجد رسوم أو مبالغ عليك ردها. حين تكون مستعدًا، ساعد اثنين أو ثلاثة من المتعلمين: راجع شيفرتهم أو ساعدهم في حلّ مشكلة برمجية أو تدرّب معهم على مقابلة عمل.",
+  payGroups: [
+    { title: "زميل واحد", text: "يتعلم مع مرشد" },
+    { title: "3 متعلمين", text: "يساعدهم ذلك الزميل" },
+    { title: "9 آخرون", text: "يساعدهم أولئك المتعلمون" },
+  ],
+  payNote: "مثال لما قد يحدث، وليس نتيجة محققة.",
+
+  photoAlt: "مهندسون يعملون معًا في لقاء لديف ويكندز",
+  photoCaption: "لقاء من لقاءات مجتمع ديف ويكندز.",
 
   communityText: "يأتي مرشدوك من ديف ويكندز، وهو مجتمع دولي مجاني من المهندسين. تشمل هذه الأرقام جميع برامجنا.",
   community: [
