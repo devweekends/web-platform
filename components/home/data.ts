@@ -32,6 +32,7 @@ export const LINKS = {
   gsocPost: "/blog/gsoc",
   lfxPost: "/blog/lfx-mentorship-2026-talha-amjad",
   sessions: "/sessions",
+  mentorshipSeats: "/blog/500-mentorship-seats",
   edorax: "https://edorax.com",
 }
 
@@ -62,6 +63,13 @@ export type ApplyProgram = {
 }
 
 export const applyPrograms: ApplyProgram[] = [
+  {
+    name: "Dev Weekends Mentorship",
+    when: "500 free seats, open until they are filled",
+    status: "OPEN",
+    cta: "Learn more and apply",
+    href: LINKS.mentorshipSeats,
+  },
   {
     name: "Engineering Fellowship",
     when: "Seasonal cohort. 2026 closed, see what is next",
@@ -269,7 +277,7 @@ export const startPaths: StartPath[] = [
     id: "learner",
     label: "I want to learn",
     heading: "Join, then apply.",
-    text: "Discord is home: sessions, circles, opportunities and 30,000+ people who have done it before. Free and open all year.",
+    text: "Discord is home: sessions, circles and opportunities. We are 30,000+ people across all our channels. Free and open all year.",
     showPrograms: true,
     actions: [{ label: "Join on Discord", href: LINKS.discord }],
   },
