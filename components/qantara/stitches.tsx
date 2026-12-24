@@ -5,10 +5,8 @@ import { useEffect, useRef } from "react"
 import type { Chart } from "./patterns"
 
 const THREAD: Record<string, string> = {
-  r: "var(--q-red)",
-  g: "var(--q-green)",
-  c: "var(--q-cream)",
-  k: "var(--q-ink)",
+  r: "#0A0A0A",
+  g: "#8A8A8A",
 }
 
 /**

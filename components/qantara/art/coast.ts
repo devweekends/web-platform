@@ -249,5 +249,15 @@ export function drawCoast(): { defs: string; layers: CoastLayer[] } {
     const art = parts[i + 1]
     layers.push({ name: parts[i], svg: parts[i] === "fader" ? art : art.slice(0, art.lastIndexOf("</g>")) })
   }
-  return { defs: parts[0], layers }
+  return { defs: grey(parts[0]), layers: layers.map((layer) => ({ ...layer, svg: grey(layer.svg) })) }
 }
+
+/** The scene was painted in colour. Each colour becomes the grey that is just as light. */
+const grey = (svg: string) =>
+  svg.replace(/#([0-9a-f]{6})(?=(?:[0-9a-f]{2})?["'])/gi, (_, hex: string) => {
+    const [r, g, b] = [0, 2, 4].map((at) => parseInt(hex.slice(at, at + 2), 16))
+    const v = Math.round(r * 0.299 + g * 0.587 + b * 0.114)
+      .toString(16)
+      .padStart(2, "0")
+    return `#${v}${v}${v}`
+  })
