@@ -43,12 +43,29 @@ async function getPublicImpactStories(): Promise<Testimonial[]> {
   }
 }
 
-/** Newest first, across both sources */
+/** Some people typed "None" or "N/A" as their role. Show nothing instead. */
+const cleanRole = (role?: string) => (/^(none|n\/?a|nil|-)$/i.test(role?.trim() ?? '') ? '' : (role ?? ''));
+
+/** The same video, or the same words from the same person, is one story */
+function storyKey(story: Testimonial) {
+  const embed = story.type === 'video' ? getVideoEmbed(story.videoUrl) : null;
+  if (embed) return embed.embedUrl;
+  return `${story.name} ${story.content ?? ''}`.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/** Newest first, across both sources, each story once */
 export async function getPublicStories(): Promise<Testimonial[]> {
   const [legacy, impact] = await Promise.all([getLegacyTestimonials(), getPublicImpactStories()]);
-  return [...legacy, ...impact].sort(
-    (a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime(),
-  );
+  const seen = new Set<string>();
+  return [...legacy, ...impact]
+    .sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime())
+    .filter((story) => {
+      const key = storyKey(story);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .map((story) => ({ ...story, role: cleanRole(story.role) }));
 }
 
 /**

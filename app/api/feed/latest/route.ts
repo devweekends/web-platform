@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getFeedPosts } from '@/lib/linkedin-feed';
-import { OFFICIAL_HANDLES } from '@/lib/linkedin-feed-shared';
+import { MIN_EXCERPT, OFFICIAL_HANDLES, tidyExcerpt } from '@/lib/linkedin-feed-shared';
 
 // Read at request time (the build has no database), then cached at the edge.
 export const dynamic = 'force-dynamic';
@@ -12,7 +12,8 @@ const RAIL_SIZE = 10;
 export async function GET() {
   const posts = await getFeedPosts();
   const latest = posts
-    .filter((post) => !OFFICIAL_HANDLES.has(post.handle) && post.excerpt.trim())
+    .map((post) => ({ ...post, excerpt: tidyExcerpt(post.excerpt) }))
+    .filter((post) => !OFFICIAL_HANDLES.has(post.handle) && post.author.trim() && post.excerpt.length >= MIN_EXCERPT)
     .slice(0, RAIL_SIZE);
   return NextResponse.json(latest, {
     headers: { 'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=86400' },
