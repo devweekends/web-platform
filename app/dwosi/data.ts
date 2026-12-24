@@ -71,6 +71,12 @@ export const communityStats = [
   { value: "20+", label: "Engineers at Turing and Scale AI" },
 ]
 
+export const firstSteps = [
+  { title: "Pick a repository", description: "Choose a product below whose stack you know or want to learn." },
+  { title: "Choose an open issue", description: "Comment on it to say you would like to work on it, and ask what you need to know." },
+  { title: "Open a pull request", description: "A maintainer reviews it with you until it is ready to merge." },
+]
+
 export interface Repository {
   slug: string
   description: string

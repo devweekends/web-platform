@@ -9,6 +9,7 @@ import {
   DWOSI_LINKS,
   PRIMARY_CTA,
   communityStats,
+  firstSteps,
   hiringSteps,
   partnerOffers,
   record,
@@ -142,6 +143,27 @@ function Community() {
             </div>
           ))}
         </dl>
+      </div>
+    </section>
+  )
+}
+
+function FirstSteps() {
+  return (
+    <section id="start" className={section}>
+      <div className={container}>
+        <h2 className="dw-title">Your first contribution</h2>
+        <ol className="mt-10 grid gap-4 md:grid-cols-3">
+          {firstSteps.map((step, index) => (
+            <li key={step.title} className="rounded-xl border bg-card p-6">
+              <span aria-hidden="true" className="dw-label text-brand">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="dw-heading mt-4">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
@@ -299,6 +321,7 @@ export default function DwosiPage() {
       <Hero />
       <Record />
       <Community />
+      <FirstSteps />
       <Repositories />
       <Partners />
       <Hiring />
