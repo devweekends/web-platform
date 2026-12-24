@@ -75,6 +75,20 @@ export function QantaraView({ lang }: { lang: "en" | "ar" }) {
         </ul>
       </Section>
 
+      <section id="build" className="qx-coast">
+        <Coast />
+        <div className="mx-auto max-w-[1200px] px-6 pt-14 lg:pt-20">
+          <div className="lg:w-[46%]">
+            <Eyebrow>{t.place}</Eyebrow>
+            <h2 className="mt-3.5 text-[clamp(40px,5.6vw,76px)] font-semibold leading-[1.02] tracking-[-0.045em]">{t.closeTitle}</h2>
+            <p className="mt-6 max-w-[44ch] text-lg leading-[1.65] text-[#404040]">{t.closeText}</p>
+            <div className="mt-8">
+              <Button href={LINKS.qantara}>{t.partnerPage}</Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Section id="journey" tone="gray">
         <SectionHeading eyebrow={t.journeyKicker} title={t.journeyTitle} intro={t.journeyText} />
         <ol className="border-b border-[#D4D4D4]">
@@ -174,8 +188,11 @@ export function QantaraView({ lang }: { lang: "en" | "ar" }) {
       </Section>
 
       <Section id="faq" tone="gray">
-        <div className="grid items-start gap-0 lg:grid-cols-[1fr_2fr] lg:gap-[72px]">
-          <SectionHeading eyebrow={t.faqKicker} title={t.faqTitle} />
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[72px]">
+          <div>
+            <SectionHeading eyebrow={t.faqKicker} title={t.faqTitle} />
+            <Button href={LINKS.qantara}>{t.partnerPage}</Button>
+          </div>
           <div className="border-b border-[#D4D4D4]">
             {t.faqs.map((item) => (
               <details key={item.q} className="border-t border-[#D4D4D4]">
@@ -203,20 +220,6 @@ export function QantaraView({ lang }: { lang: "en" | "ar" }) {
           ))}
         </ul>
       </Section>
-
-      <section id="closing" className="qx-coast">
-        <Coast />
-        <div className="mx-auto max-w-[1200px] px-6 pt-14 lg:pt-20">
-          <div className="lg:w-[46%]">
-            <Eyebrow>{t.place}</Eyebrow>
-            <h2 className="mt-3.5 text-[clamp(40px,5.6vw,76px)] font-semibold leading-[1.02] tracking-[-0.045em]">{t.closeTitle}</h2>
-            <p className="mt-6 max-w-[44ch] text-lg leading-[1.65] text-[#404040]">{t.closeText}</p>
-            <div className="mt-8">
-              <Button href={LINKS.qantara}>{t.partnerPage}</Button>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

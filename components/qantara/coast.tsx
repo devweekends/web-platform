@@ -8,7 +8,7 @@ import { useStill } from "./motion"
 type Art = { defs: string; layers: CoastLayer[] }
 
 /**
- * The Palestinian coast at the end of the page. Every layer is its own element,
+ * The Palestinian coast behind "What would you build?". Every layer is its own element,
  * so moving one only slides a picture that is already painted. The drawing is
  * made in the browser when the visitor gets close, because as a file it would
  * be over 500 KB.
