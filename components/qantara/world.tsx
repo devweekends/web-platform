@@ -20,6 +20,7 @@ export function World({
   story = 0,
   eager = false,
   dark = false,
+  onTurn,
   children,
 }: {
   /** What the globe shows, for screen readers */
@@ -33,11 +34,17 @@ export function World({
   eager?: boolean
   /** For a dark panel: the rings and small stars around the globe turn light */
   dark?: boolean
+  /** Called when the visitor turns the globe */
+  onTurn?: () => void
   children: ReactNode
 }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const homeTag = useRef<HTMLSpanElement>(null)
   const cityTag = useRef<HTMLSpanElement>(null)
+  const turned = useRef(onTurn)
+  useEffect(() => {
+    turned.current = onTurn
+  }, [onTurn])
 
   const { scene, off } = useScene(canvas, async (el) => {
     const { createGlobe } = await import("./scenes/globe-scene")
@@ -46,10 +53,14 @@ export function World({
       tag.style.transform = `translate(${at.x.toFixed(1)}px, ${at.y.toFixed(1)}px)`
       tag.classList.toggle("is-behind", !at.visible)
     }
-    return createGlobe(el, (a, b) => {
-      move(homeTag.current, a)
-      move(cityTag.current, b)
-    })
+    return createGlobe(
+      el,
+      (a, b) => {
+        move(homeTag.current, a)
+        move(cityTag.current, b)
+      },
+      () => turned.current?.(),
+    )
   })
 
   useEffect(() => scene?.setStory(story), [scene, story])

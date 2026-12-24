@@ -31,9 +31,9 @@
 .qx-block {
   padding-block: clamp(68px, 7.6vw, 124px);
 }
-/* Clear of the sticky site header */
+/* Clear of the sticky announcement bar and site header */
 .qx section[id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 112px;
 }
 
 /* Type */

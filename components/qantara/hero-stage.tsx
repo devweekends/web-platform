@@ -9,7 +9,7 @@ type Copy = Pick<QantaraCopy, "globe" | "rotate" | "stories" | "storyKicker" | "
 
 /**
  * The globe and the three-part story under it. The story moves on by itself
- * every seven seconds until the visitor picks a city. The timer is the CSS
+ * every seven seconds until the visitor picks a city or turns the globe. The timer is the CSS
  * progress line, so pausing motion or pointing at the story pauses it too.
  */
 export function HeroStage({ copy, intro, fellows }: { copy: Copy; intro: ReactNode; fellows: ReactNode }) {
@@ -20,7 +20,7 @@ export function HeroStage({ copy, intro, fellows }: { copy: Copy; intro: ReactNo
     <>
       <div className="qx-shell qx-opener">
         {intro}
-        <World eager label={copy.globe} rotate={copy.rotate} home={copy.stories[0].city} city={copy.stories[story].city} story={story}>
+        <World eager label={copy.globe} rotate={copy.rotate} home={copy.stories[0].city} city={copy.stories[story].city} story={story} onTurn={() => setPicked(true)}>
           {fellows}
         </World>
       </div>

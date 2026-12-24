@@ -305,6 +305,8 @@ export function createGlobe(
   canvas: HTMLCanvasElement,
   /** Called every frame with where Gaza and the story's city are, in pixels, so the page can place its own labels */
   onLabels?: (home: GlobeLabel, city: GlobeLabel) => void,
+  /** Called when the visitor turns the globe */
+  onTurn?: () => void,
 ) {
   const shared: Shared = {
     uTime: { value: 0 },
@@ -410,6 +412,7 @@ export function createGlobe(
       if (!held) {
         if (Math.hypot(dx, dy) < 4) return
         held = free = true
+        onTurn?.()
         canvas.setPointerCapture(e.pointerId)
       }
       const scale = 150 / width
@@ -454,6 +457,7 @@ export function createGlobe(
     },
     rotate() {
       free = true
+      onTurn?.()
       spin = 0
       goalTurn += 65
       goalTilt = 12
