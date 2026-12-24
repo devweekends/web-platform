@@ -31,6 +31,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Card, container } from "@/components/site/page-kit";
 import DSOCNavbar from "../../components/DSOCNavbar";
+import { APPLICATIONS_OPEN } from "../../season";
 
 import { SAMPLE_PROJECTS, type Project } from "./project-data";
 
@@ -167,7 +168,7 @@ export default function ProjectDetail({ initialProject }: { initialProject: Proj
 
   const isDeadlinePassed = project ? new Date() > getDeadlineEnd(project.applicationDeadline) : false;
   const spotsRemaining = project ? project.maxMentees - (project.selectedMentees?.length || 0) : 0;
-  const canApply = project ? project.status === 'open' && !isDeadlinePassed && spotsRemaining > 0 : false;
+  const canApply = project ? APPLICATIONS_OPEN && project.status === 'open' && !isDeadlinePassed && spotsRemaining > 0 : false;
 
 
 
@@ -542,7 +543,8 @@ export default function ProjectDetail({ initialProject }: { initialProject: Proj
                   )
                 ) : (
                   <button disabled className={`${sidebarButton} cursor-not-allowed bg-[#262626] text-[#8A8A8A]`}>
-                    {isDeadlinePassed ? 'Deadline Passed' :
+                    {!APPLICATIONS_OPEN ? 'Applications closed' :
+                     isDeadlinePassed ? 'Deadline Passed' :
                      spotsRemaining <= 0 ? 'No Spots Available' :
                      'Applications Closed'}
                   </button>

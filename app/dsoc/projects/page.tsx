@@ -16,6 +16,7 @@ import type { ReactNode } from "react";
 import { Button, Card, Panel, PageHero, container } from "@/components/site/page-kit";
 import { resizedImage } from "@/lib/image-url";
 import DSOCNavbar from "../components/DSOCNavbar";
+import { APPLICATIONS_OPEN } from "../season";
 
 interface Project {
   _id: string;
@@ -225,7 +226,11 @@ export default function ProjectsPage() {
     }
   };
 
+  /** A project stays "open" in the data after the season ends, so say what a visitor can really do */
+  const statusLabel = (status: string) => (status === 'open' && !APPLICATIONS_OPEN ? 'Applications closed' : status);
+
   const getStatusColor = (status: string) => {
+    if (status === 'open' && !APPLICATIONS_OPEN) return 'border border-[#D4D4D4] bg-white text-[#404040]';
     switch (status) {
       case 'open': return 'border border-[#0A0A0A] bg-[#0A0A0A] text-white';
       case 'in-progress': return 'border border-[#E6E6E6] bg-[#E6E6E6] text-[#262626]';
@@ -336,7 +341,7 @@ export default function ProjectsPage() {
                     className={inputClass}
                   >
                     <option value="">All Status</option>
-                    <option value="open">Open for Applications</option>
+                    <option value="open">{APPLICATIONS_OPEN ? 'Open for Applications' : 'Applications closed'}</option>
                     <option value="in-progress">In Progress</option>
                     <option value="completed">Completed</option>
                   </select>
@@ -436,7 +441,7 @@ export default function ProjectsPage() {
                               className="h-48 w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
                             />
                             <span className={`absolute right-4 top-4 inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold capitalize ${getStatusColor(project.status)}`}>
-                              {project.status}
+                              {statusLabel(project.status)}
                             </span>
                           </div>
                         )}
@@ -450,7 +455,7 @@ export default function ProjectsPage() {
                           </span>
                           {!projectImage && (
                             <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold capitalize ${getStatusColor(project.status)}`}>
-                              {project.status}
+                              {statusLabel(project.status)}
                             </span>
                           )}
                           <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold capitalize ${getDifficultyColor(project.difficulty)}`}>
