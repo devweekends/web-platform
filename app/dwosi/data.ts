@@ -3,10 +3,9 @@ const OPEN_ISSUES_QUERY = [
   "is:issue",
   "is:open",
   "repo:pathment/pathment",
-  "repo:devweekends/meshly-cloud-core",
-  "repo:devweekends/meshly-cloud-api",
-  "repo:devweekends/meshly-cloud-web",
-  "repo:devweekends/meshly-cloud-desktop",
+  "repo:devweekends/meshly-control-plane",
+  "repo:devweekends/meshly-agent",
+  "repo:devweekends/meshly-frontend",
   "repo:devweekends/codehands-desktop",
   "repo:devweekends/codehands-contracts",
 ].join(" ")
@@ -81,6 +80,8 @@ export interface Repository {
   slug: string
   description: string
   href?: string
+  /** For a product split across repositories: listed on the card instead of `href` */
+  links?: { label: string; href: string }[]
   /** Part of the DSOC 2026 cohort */
   dsoc?: boolean
 }
@@ -99,10 +100,14 @@ export const repositories: Repository[] = [
     dsoc: true,
   },
   {
-    // Community Cloud, built as Meshly Cloud
-    slug: "devweekends/meshly-cloud",
-    description: "Our community cloud: shared Kubernetes from contributed compute, scheduled with Volcano.",
-    href: "https://github.com/orgs/devweekends/repositories?q=meshly-cloud",
+    // Community Cloud, built as Meshly
+    slug: "meshly",
+    description: "Our community cloud: share a laptop's spare CPU and memory, or deploy a container and get a public URL.",
+    links: [
+      { label: "Control plane", href: "https://github.com/devweekends/meshly-control-plane" },
+      { label: "Agent", href: "https://github.com/devweekends/meshly-agent" },
+      { label: "Frontend", href: "https://github.com/devweekends/meshly-frontend" },
+    ],
   },
   {
     slug: "inroad",
@@ -110,9 +115,9 @@ export const repositories: Repository[] = [
     href: "https://inroad-web.vercel.app/",
   },
   {
-    slug: "devweekends/codehands",
+    slug: "codehands-ai",
     description: "A local-first coding agent that plans, implements, tests in a sandbox and hands you a change to approve.",
-    href: "https://github.com/orgs/devweekends/repositories?q=codehands",
+    href: "https://github.com/ZeeshanAdilButt/codehands-ai",
   },
   {
     // SafeStream; repository and Slack channel: content-control-platform

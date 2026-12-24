@@ -54,8 +54,8 @@ function Hero() {
           <h1 className="dw-display mt-6">Where early&#8209;career engineers prove their work in public.</h1>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <p className="dw-lead max-w-[60ch] text-muted-foreground">
-              A free open source initiative where contributors build live products, from Volcano-scheduled
-              Kubernetes clusters to AI career tools, with every pull request reviewed by product maintainers.
+              A free open source initiative where contributors build live products, from a community
+              cloud to AI career tools, with every pull request reviewed by product maintainers.
             </p>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Cta href={PRIMARY_CTA.href} className="w-full sm:w-auto">
@@ -207,6 +207,24 @@ function Repositories() {
             ) : (
               <div key={repository.slug} className={cellClass}>
                 {content}
+                {repository.links && (
+                  <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
+                    {repository.links.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 py-1 underline-offset-4 can-hover:underline"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+                          <span className="sr-only">(opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             )
           })}
