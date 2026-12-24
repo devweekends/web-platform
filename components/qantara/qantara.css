@@ -148,7 +148,7 @@
   }
 }
 
-/* The coast at the end of the page. #f6f6f6 is the paper colour inside the drawing. */
+/* The coast, between what is covered and the curriculum. #f6f6f6 is the paper colour inside the drawing. */
 .qx-coast {
   position: relative;
   isolation: isolate;
