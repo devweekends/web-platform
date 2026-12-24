@@ -32,7 +32,7 @@ export const LINKS = {
   gsocPost: "/blog/gsoc",
   lfxPost: "/blog/lfx-mentorship-2026-talha-amjad",
   sessions: "/sessions",
-  meshly: "https://github.com/orgs/devweekends/repositories?q=meshly-cloud",
+  meshly: "https://github.com/devweekends/meshly-control-plane",
   mentorshipSeats: "/blog/500-mentorship-seats",
   edorax: "https://edorax.com",
 }
@@ -238,7 +238,7 @@ export const outcomes = [
 export const products: { name: string; tag: string; text: string; href: string; soon?: boolean }[] = [
   { name: "Pathment", tag: "PLATFORM", text: "Runs our fellowships: clans, mentors, tasks and progress tracking.", href: LINKS.pathment },
   { name: "Edorax", tag: "PLATFORM", text: "Our courses, MindMaster included, are coming here. Learn engineering by building.", href: LINKS.edorax },
-  { name: "Meshly Cloud", tag: "FREE COMPUTE", text: "Our community cloud: shared Kubernetes from contributed compute for members' workloads.", href: LINKS.meshly },
+  { name: "Meshly Cloud", tag: "FREE COMPUTE", text: "Our community cloud: share a laptop's spare CPU and memory, or deploy a container and get a public URL.", href: LINKS.meshly },
   { name: "Inroad", tag: "CAREERS", text: "Finds companies that fit you and drafts a note to the person who can hire you.", href: LINKS.inroad },
   { name: "GoalSlot", tag: "PRODUCTIVITY", text: "Goals on your calendar, deep work on a timer, progress in reports.", href: LINKS.goalslot },
   { name: "SafeStream", tag: "LEARNING", text: "Ask a question and get the video moments that answer it, filtered by your own rules.", href: "/dwosi#projects", soon: true },
