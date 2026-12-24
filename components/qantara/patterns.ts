@@ -1,7 +1,7 @@
 /**
  * Cross-stitch charts for the Qantara page, one string per row. "." is bare
- * linen, every other letter is a stitch in that thread: r red, g green,
- * c cream, k black. Charts are drawn on the same square grid tatreez uses.
+ * linen, every other letter is a stitch in that thread: r black, g grey.
+ * Charts are drawn on the same square grid tatreez uses.
  */
 export type Chart = string[]
 

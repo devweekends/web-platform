@@ -139,10 +139,10 @@ const seaMaterial = (shared: Shared) =>
   new ShaderMaterial({
     uniforms: {
       ...shared,
-      uHigh: { value: rgb("#3a8a6d") },
-      uMid: { value: rgb("#175644") },
-      uEdge: { value: rgb("#0a3027") },
-      uWarm: { value: rgb("#ffcf85") },
+      uHigh: { value: rgb("#343434") },
+      uMid: { value: rgb("#1f1f1f") },
+      uEdge: { value: rgb("#101010") },
+      uWarm: { value: rgb("#ffffff") },
     },
     vertexShader: /* glsl */ `
       varying vec3 vNormal, vView, vPlace;
@@ -177,7 +177,7 @@ const landMaterial = (shared: Shared) =>
   new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { ...shared, uLand: { value: rgb("#b4cda8") }, uWarm: { value: rgb("#ffe3a3") } },
+    uniforms: { ...shared, uLand: { value: rgb("#a6a6a6") }, uWarm: { value: rgb("#ffffff") } },
     vertexShader: /* glsl */ `
       ${HEAD}
       uniform vec3 uLand, uWarm;
@@ -216,7 +216,7 @@ const gridMaterial = () =>
       }`,
     fragmentShader: /* glsl */ `
       varying float vFacing;
-      void main() { gl_FragColor = vec4(0.70, 0.90, 0.77, 0.2 * smoothstep(0.0, 0.3, vFacing)); }`,
+      void main() { gl_FragColor = vec4(0.8, 0.8, 0.8, 0.13 * smoothstep(0.0, 0.3, vFacing)); }`,
   })
 
 /** `outline` draws the same tube a little thicker and dark behind the light one, like cut paper */
@@ -245,14 +245,14 @@ const routeMaterial = (shared: Shared, outline: boolean) =>
       varying float vAt, vEnd;
       void main() {
         if (vAt > vEnd || vEnd < 0.002) discard;
-        gl_FragColor = vec4(0.055, 0.19, 0.15, 0.62);
+        gl_FragColor = vec4(0.04, 0.04, 0.04, 0.7);
       }`
       : /* glsl */ `
       varying float vAt, vActive, vLight, vEnd;
       void main() {
         if (vAt > vEnd || vEnd < 0.002) discard;
-        vec3 color = mix(vec3(1.0, 0.80, 0.46), vec3(1.0, 0.63, 0.36), vActive);
-        gl_FragColor = vec4(mix(color, vec3(1.0, 0.98, 0.88), vLight), mix(0.86, 1.0, max(vActive, vLight)));
+        vec3 color = mix(vec3(0.86), vec3(1.0), vActive);
+        gl_FragColor = vec4(mix(color, vec3(1.0), vLight), mix(0.86, 1.0, max(vActive, vLight)));
       }`,
   })
 
@@ -283,17 +283,17 @@ const markerMaterial = (shared: Shared) =>
         float r = length(p);
         float edge = fwidth(r) * 1.2;
         float core = vHome > 0.5 ? 0.33 : 0.36;
-        vec3 cream = vec3(1.0, 0.95, 0.79), red = vec3(0.80, 0.24, 0.13);
+        vec3 white = vec3(1.0), black = vec3(0.04);
         float ringAt = core + (0.95 - core) * vPulse;
         float ring = (1.0 - smoothstep(0.0, 0.05 + edge, abs(r - ringAt))) * (1.0 - vPulse) * 0.9;
         float disc = 1.0 - smoothstep(core - edge, core, r);
         float inner = 1.0 - smoothstep(core * 0.74 - edge, core * 0.74, r);
-        vec3 fill = mix(cream, red, inner);
+        vec3 fill = mix(white, black, inner);
         if (vHome > 0.5) {
           float star = r - core * mix(0.26, 0.6, pow(abs(cos(atan(p.y, p.x) * 4.0)), 1.6));
-          fill = mix(fill, cream, 1.0 - smoothstep(-edge, edge, star));
+          fill = mix(fill, white, 1.0 - smoothstep(-edge, edge, star));
         }
-        vec4 color = mix(vec4(cream, ring), vec4(fill, 1.0), disc);
+        vec4 color = mix(vec4(white, ring), vec4(fill, 1.0), disc);
         if (color.a * vShow < 0.01) discard;
         gl_FragColor = vec4(color.rgb, color.a * vShow);
       }`,

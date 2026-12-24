@@ -9,7 +9,7 @@ const MESSAGE = [
 /** Opens WhatsApp with a ready message in Arabic and English, because that is where opportunities get passed on. */
 export function WhatsAppShare({ children }: { children: string }) {
   return (
-    <a className="qx-textlink" href={`https://wa.me/?text=${encodeURIComponent(MESSAGE)}`} target="_blank" rel="noopener">
+    <a className="mt-3 inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={`https://wa.me/?text=${encodeURIComponent(MESSAGE)}`} target="_blank" rel="noopener">
       {children}
     </a>
   )

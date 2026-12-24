@@ -334,12 +334,6 @@ export const resourcePosts = [
   { title: "What actually happens at a Tech Grind", href: "/blog/weekend-tech-grind-1" },
 ]
 
-export const qantaraStages = [
-  { name: "Foundation", text: "JavaScript, React, Node.js" },
-  { name: "Structure", text: "Cloud, DevOps" },
-  { name: "Frontier", text: "LLMs, AI agents" },
-]
-
 /**
  * Partners shown on the Qantara fellowship page (empactus.org.uk). They are
  * partners of Qantara, not necessarily direct Dev Weekends partners, so they
