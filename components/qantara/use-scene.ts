@@ -16,13 +16,12 @@ const whenIdle = () =>
 /**
  * Starts a 3D scene when its canvas is nearly on screen and ends it when the
  * component goes away. `load` should import() its scene, so Three.js is only
- * downloaded by visitors who get this far. `off` means there will be no scene
- * (no WebGL, or the visitor is saving data) and the still picture stays.
+ * downloaded by visitors who get this far. Without WebGL, or
+ * when the visitor is saving data, there is no scene and the still picture stays.
  */
 export function useScene<T extends SceneHandle>(canvas: RefObject<HTMLCanvasElement | null>, load: (canvas: HTMLCanvasElement) => Promise<T>) {
   const still = useStill()
   const [scene, setScene] = useState<T | null>(null)
-  const [off, setOff] = useState(false)
   const loader = useRef(load)
 
   useEffect(() => {
@@ -39,7 +38,7 @@ export function useScene<T extends SceneHandle>(canvas: RefObject<HTMLCanvasElem
         if (gone) running.dispose()
         else setScene(() => running as T)
       } catch {
-        if (!gone) setOff(true)
+        // The still picture stays
       }
     }
     const near = new IntersectionObserver(
@@ -61,5 +60,5 @@ export function useScene<T extends SceneHandle>(canvas: RefObject<HTMLCanvasElem
 
   useEffect(() => scene?.setStill(still), [scene, still])
 
-  return { scene, off }
+  return scene
 }

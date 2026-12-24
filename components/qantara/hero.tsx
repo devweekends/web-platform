@@ -5,7 +5,7 @@ import type { QantaraCopy } from "./content"
 import { arabic } from "./fonts"
 import { Keffiyeh } from "./keffiyeh"
 import { MotionButton, MotionRoot } from "./motion"
-import { Stage } from "./stage"
+import { World } from "./world"
 
 import "./qantara.css"
 
@@ -14,7 +14,6 @@ export function QantaraHero({
   copy: t,
   heading: Heading,
   eager,
-  withStory,
   language,
   actions,
   children,
@@ -22,8 +21,6 @@ export function QantaraHero({
   copy: QantaraCopy
   heading: "h1" | "h2"
   eager?: boolean
-  /** Shows the story of one project under the bridge */
-  withStory?: boolean
   /** Link to the page in the other language */
   language?: ReactNode
   actions: ReactNode
@@ -44,26 +41,22 @@ export function QantaraHero({
             <MotionButton pause={t.pause} play={t.play} />
           </div>
         </div>
-        <Stage
-          copy={{ globe: t.globe, rotate: t.rotate, stories: t.stories, storyKicker: t.storyKicker, storyNote: t.storyNote }}
-          eager={eager}
-          withStory={withStory}
-          intro={
-            <div className="relative z-10 min-w-0 lg:pb-16">
-              <Heading className="text-[clamp(42px,6vw,86px)] font-semibold leading-none tracking-[-0.045em]">
-                {t.name}{" "}
-                <span lang={t.other.lang} className={`whitespace-nowrap font-semibold !tracking-normal ${t.lang === "en" ? arabic.className : ""}`}>
-                  {t.nameOther}
-                </span>{" "}
-                <span className="mt-1 block text-[#8A8A8A]">{t.title}</span>
-              </Heading>
-              <p className="mt-7 max-w-[48ch] text-[17px] leading-[1.65] text-[#C7C7C7] sm:text-[19px]">{t.intro}</p>
-              <div className="mt-9 flex flex-wrap gap-3">{actions}</div>
-              <p className="mt-5 max-w-[60ch] text-[15px] [text-wrap:pretty] leading-[1.6] text-[#A3A3A3]">{t.status}</p>
-            </div>
-          }
-          bridge={<Bridge caption={t.bridge} />}
-        />
+        <div className="mt-8 grid items-end gap-10 sm:mt-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="relative z-10 min-w-0 lg:pb-16">
+            <Heading className="text-[clamp(42px,6vw,86px)] font-semibold leading-none tracking-[-0.045em]">
+              {t.name}{" "}
+              <span lang={t.other.lang} className={`whitespace-nowrap font-semibold !tracking-normal ${t.lang === "en" ? arabic.className : ""}`}>
+                {t.nameOther}
+              </span>{" "}
+              <span className="mt-1 block text-[#8A8A8A]">{t.title}</span>
+            </Heading>
+            <p className="mt-7 max-w-[48ch] text-[17px] leading-[1.65] text-[#C7C7C7] sm:text-[19px]">{t.intro}</p>
+            <div className="mt-9 flex flex-wrap gap-3">{actions}</div>
+            <p className="mt-5 max-w-[60ch] text-[15px] [text-wrap:pretty] leading-[1.6] text-[#A3A3A3]">{t.status}</p>
+          </div>
+          <World eager={eager} label={t.globe} rotate={t.rotate} home={t.gaza} />
+        </div>
+        <Bridge caption={t.bridge} />
         {children}
       </div>
       <Keffiyeh />
