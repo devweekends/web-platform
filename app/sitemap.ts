@@ -45,6 +45,8 @@ const pages: Entry[] = [
   { path: '/qantara/ar', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/presentation', changeFrequency: 'monthly', priority: 0.4 },
   { path: '/agents-at-work', changeFrequency: 'yearly', priority: 0.5 },
+  { path: '/code-of-conduct', changeFrequency: 'yearly', priority: 0.4 },
+  { path: '/python-workshop', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/dsoc/projects', changeFrequency: 'weekly', priority: 0.6 },
 ]
 
