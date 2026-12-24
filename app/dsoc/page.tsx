@@ -341,7 +341,7 @@ export default function DSOCPage() {
 
       {/* Timeline Section */}
       <Section id="timeline" tone="gray">
-        <SectionHeading eyebrow="Timeline" title="Program timeline." intro="The schedule for DSOC 2026." />
+        <SectionHeading eyebrow="Timeline" title="How DSOC 2026 ran." intro="This season is over. The next one opens next summer." />
         <ol className="divide-y divide-[#D4D4D4] border-y border-[#D4D4D4]">
           {timeline.map((item) => (
             <li key={item.phase} className="grid gap-3 py-7 md:grid-cols-[240px_1fr] md:gap-10">
@@ -367,7 +367,7 @@ export default function DSOCPage() {
           <SectionHeading
             eyebrow="Projects"
             title="Featured projects."
-            intro="Check out some of the exciting projects waiting for contributors."
+            intro="Some of the projects from DSOC 2026."
           />
           <ul className="grid gap-5 md:grid-cols-2">
             {featuredProjects.map((project) => {

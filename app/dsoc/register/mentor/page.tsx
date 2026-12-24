@@ -142,8 +142,9 @@ export default function MentorRegisterPage() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm mb-2">Full Name *</label>
+                  <label htmlFor="dsoc-name" className="block font-bold text-sm mb-2">Full Name *</label>
                   <input
+                    id="dsoc-name"
                     type="text"
                     name="name"
                     value={formData.name}
@@ -154,8 +155,9 @@ export default function MentorRegisterPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-sm mb-2">Username *</label>
+                  <label htmlFor="dsoc-username" className="block font-bold text-sm mb-2">Username *</label>
                   <input
+                    id="dsoc-username"
                     type="text"
                     name="username"
                     value={formData.username}
@@ -168,8 +170,9 @@ export default function MentorRegisterPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm mb-2">Email *</label>
+                <label htmlFor="dsoc-email" className="block font-bold text-sm mb-2">Email *</label>
                 <input
+                  id="dsoc-email"
                   type="email"
                   name="email"
                   value={formData.email}
@@ -182,9 +185,10 @@ export default function MentorRegisterPage() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm mb-2">Password *</label>
+                  <label htmlFor="dsoc-password" className="block font-bold text-sm mb-2">Password *</label>
                   <div className="relative">
                     <input
+                      id="dsoc-password"
                       type={showPassword ? "text" : "password"}
                       name="password"
                       value={formData.password}
@@ -203,8 +207,9 @@ export default function MentorRegisterPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block font-bold text-sm mb-2">Confirm Password *</label>
+                  <label htmlFor="dsoc-confirmPassword" className="block font-bold text-sm mb-2">Confirm Password *</label>
                   <input
+                    id="dsoc-confirmPassword"
                     type="password"
                     name="confirmPassword"
                     value={formData.confirmPassword}
@@ -220,8 +225,9 @@ export default function MentorRegisterPage() {
                 <h3 className="font-bold mb-4">Professional Information</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-bold text-sm mb-2">Company</label>
+                    <label htmlFor="dsoc-company" className="block font-bold text-sm mb-2">Company</label>
                     <input
+                      id="dsoc-company"
                       type="text"
                       name="company"
                       value={formData.company}
@@ -231,8 +237,9 @@ export default function MentorRegisterPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-sm mb-2">Job Title</label>
+                    <label htmlFor="dsoc-jobTitle" className="block font-bold text-sm mb-2">Job Title</label>
                     <input
+                      id="dsoc-jobTitle"
                       type="text"
                       name="jobTitle"
                       value={formData.jobTitle}
@@ -248,8 +255,9 @@ export default function MentorRegisterPage() {
                 <h3 className="font-bold mb-4">Profile Links</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-bold text-sm mb-2">GitHub *</label>
+                    <label htmlFor="dsoc-github" className="block font-bold text-sm mb-2">GitHub *</label>
                     <input
+                      id="dsoc-github"
                       type="url"
                       name="github"
                       value={formData.github}
@@ -260,8 +268,9 @@ export default function MentorRegisterPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-sm mb-2">LinkedIn</label>
+                    <label htmlFor="dsoc-linkedin" className="block font-bold text-sm mb-2">LinkedIn</label>
                     <input
+                      id="dsoc-linkedin"
                       type="url"
                       name="linkedin"
                       value={formData.linkedin}
@@ -271,8 +280,9 @@ export default function MentorRegisterPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-sm mb-2">Twitter</label>
+                    <label htmlFor="dsoc-twitter" className="block font-bold text-sm mb-2">Twitter</label>
                     <input
+                      id="dsoc-twitter"
                       type="url"
                       name="twitter"
                       value={formData.twitter}
@@ -282,8 +292,9 @@ export default function MentorRegisterPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-sm mb-2">Discord Username</label>
+                    <label htmlFor="dsoc-discordUsername" className="block font-bold text-sm mb-2">Discord Username</label>
                     <input
+                      id="dsoc-discordUsername"
                       type="text"
                       name="discordUsername"
                       value={formData.discordUsername}
@@ -296,8 +307,9 @@ export default function MentorRegisterPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm mb-2">Areas of Expertise *</label>
+                <label htmlFor="dsoc-expertise" className="block font-bold text-sm mb-2">Areas of Expertise *</label>
                 <input
+                  id="dsoc-expertise"
                   type="text"
                   name="expertise"
                   value={formData.expertise}
@@ -310,8 +322,9 @@ export default function MentorRegisterPage() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bold text-sm mb-2">Timezone</label>
+                  <label htmlFor="dsoc-timezone" className="block font-bold text-sm mb-2">Timezone</label>
                   <select
+                    id="dsoc-timezone"
                     name="timezone"
                     value={formData.timezone}
                     onChange={handleChange}
@@ -328,8 +341,9 @@ export default function MentorRegisterPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold text-sm mb-2">Weekly Availability</label>
+                  <label htmlFor="dsoc-availability" className="block font-bold text-sm mb-2">Weekly Availability</label>
                   <select
+                    id="dsoc-availability"
                     name="availability"
                     value={formData.availability}
                     onChange={handleChange}
@@ -344,8 +358,9 @@ export default function MentorRegisterPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-sm mb-2">Bio *</label>
+                <label htmlFor="dsoc-bio" className="block font-bold text-sm mb-2">Bio *</label>
                 <textarea
+                  id="dsoc-bio"
                   name="bio"
                   value={formData.bio}
                   onChange={handleChange}
