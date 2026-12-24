@@ -802,8 +802,11 @@
     order: 4;
     max-width: 52ch;
   }
-  .qx-intro .qx-actions {
+  .qx p.qx-status {
     order: 5;
+  }
+  .qx-intro .qx-actions {
+    order: 6;
     margin: 22px 0 34px;
   }
   .qx-columns,
