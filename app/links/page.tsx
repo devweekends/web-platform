@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { ArrowUpRight, BookOpen, CalendarDays, Facebook, Github, Globe, Instagram, Linkedin, MessageCircle, Youtube } from "lucide-react"
 
+import { LINKS } from "@/components/home/data"
 import { SmartLink } from "@/components/home/smart-link"
 import { Card, Eyebrow, PageHero, Panel, Section, SectionHeading } from "@/components/site/page-kit"
 import {
@@ -76,6 +77,16 @@ const joinLabels: Record<JoinPlatform, string> = {
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
+
+const eventsGroup = linkSections.flatMap((section) => section.communities).find((c) => c.title === "Events & Hackathons")
+
+/** The two places to join first */
+const startHere = [
+  { title: "Discord", text: "Sessions, circles and help from other members.", cta: "Join on Discord", href: LINKS.discord },
+  ...(eventsGroup
+    ? [{ title: eventsGroup.title, text: "Event and hackathon announcements on WhatsApp.", cta: "Join on WhatsApp", href: eventsGroup.links[0].url }]
+    : []),
+]
 
 function CommunityImage({ community, size }: { community: Community; size: "md" | "sm" }) {
   const box = size === "md" ? "h-12 w-12" : "h-10 w-10"
@@ -226,6 +237,32 @@ export default function LinksPage() {
       />
 
       <Section className="!py-10 md:!py-12">
+        <div className="mb-10">
+          <h2 className="text-[28px] font-semibold tracking-[-0.03em]">Start here</h2>
+          <p className="mt-2 max-w-[56ch] text-[17px] leading-[1.6] text-[#5C5C5C]">
+            New to Dev Weekends? Join these two first, then add the groups for your interests.
+          </p>
+          <ul className="mt-5 grid gap-4 md:grid-cols-2">
+            {startHere.map((item) => (
+              <li key={item.title}>
+                <Card tone="gray" className="h-full gap-5 p-6">
+                  <div>
+                    <h3 className="text-[18px] font-semibold tracking-[-0.02em]">{item.title}</h3>
+                    <p className="mt-1.5 text-[15px] leading-[1.6] text-[#404040]">{item.text}</p>
+                  </div>
+                  <SmartLink
+                    href={item.href}
+                    className={`mt-auto inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0A0A0A] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#262626] ${focusRing}`}
+                  >
+                    {item.cta}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </SmartLink>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <ul className="grid gap-3 sm:grid-cols-3" aria-label="Quick links">
           {quickLinks.map((link) => {
             const Icon = quickLinkIcons[link.icon]
