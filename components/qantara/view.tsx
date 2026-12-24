@@ -28,12 +28,10 @@ const arabicText = IBM_Plex_Sans_Arabic({
   preload: false,
 })
 
-/** The EmpactUs application form */
-const APPLY = "https://empower.empactus.org.uk/join/qantara"
-
-function Apply({ children }: { children: ReactNode }) {
+/** The program's own page at EmpactUs, which runs applications and selection */
+function PartnerPage({ children }: { children: ReactNode }) {
   return (
-    <a className="qx-button" href={APPLY} target="_blank" rel="noopener" data-lead="apply_program" data-lead-program="qantara">
+    <a className="qx-button" href={LINKS.qantara} target="_blank" rel="noopener">
       {children}
     </a>
   )
@@ -100,8 +98,9 @@ export function QantaraView({ lang }: { lang: "en" | "ar" }) {
                 {t.name} <span>{t.title}</span>
               </h1>
               <p className="qx-lead">{t.intro}</p>
+              <p className="qx-status">{t.status}</p>
               <div className="qx-actions">
-                <Apply>{t.apply}</Apply>
+                <PartnerPage>{t.partnerPage}</PartnerPage>
                 <a className="qx-textlink" href="#journey">
                   {t.seeCurriculum}
                 </a>
@@ -169,7 +168,7 @@ export function QantaraView({ lang }: { lang: "en" | "ar" }) {
             <h2 id="qx-apply">{t.applyTitle}</h2>
             <p>{t.applyText}</p>
             <div className="qx-actions">
-              <Apply>{t.apply}</Apply>
+              <PartnerPage>{t.partnerPage}</PartnerPage>
               <WhatsAppShare>{t.share}</WhatsAppShare>
             </div>
           </div>
@@ -189,7 +188,7 @@ export function QantaraView({ lang }: { lang: "en" | "ar" }) {
           <p className="qx-kicker">{t.faqKicker}</p>
           <h2 id="qx-faq">{t.faqTitle}</h2>
           <a className="qx-textlink" href={LINKS.qantara} target="_blank" rel="noopener">
-            {t.faqMore}
+            {t.partnerPage}
           </a>
         </div>
         <div>
@@ -210,7 +209,7 @@ export function QantaraView({ lang }: { lang: "en" | "ar" }) {
             <h2 id="qx-closing">{t.closeTitle}</h2>
             <p>{t.closeText}</p>
             <div className="qx-actions">
-              <Apply>{t.apply}</Apply>
+              <PartnerPage>{t.partnerPage}</PartnerPage>
               <a className="qx-textlink" href="#pay">
                 {t.nav.pay}
               </a>

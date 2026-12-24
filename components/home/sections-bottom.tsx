@@ -42,7 +42,8 @@ export function Qantara() {
               Talent isn&apos;t the missing piece. The bridge is. A fully funded, six-month fellowship for Palestinian youth, with real
               mentors, real training and a path to a global career.
             </p>
-            <p className="mt-3 text-[15px] text-[#CDE8D4] sm:mt-4">
+            <p className="mt-4 font-semibold sm:mt-5">Selection is under way.</p>
+            <p className="mt-3 text-[15px] text-[#CDE8D4]">
               In partnership with{" "}
               <a
                 href="https://empactus.org.uk"
@@ -56,16 +57,16 @@ export function Qantara() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <SmartLink
-                href={LINKS.qantara}
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-white px-[26px] py-4 text-base font-semibold text-[#0A4A1D] transition-colors hover:bg-[#E3F1E7] sm:w-auto"
-              >
-                Learn more and apply <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </SmartLink>
-              <SmartLink
                 href="/qantara"
-                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl border border-white/40 px-[26px] py-4 text-base font-semibold transition-colors hover:bg-white/10 sm:w-auto"
+                className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-white px-[26px] py-4 text-base font-semibold text-[#0A4A1D] transition-colors hover:bg-[#E3F1E7] sm:w-auto"
               >
                 Our Qantara page
+              </SmartLink>
+              <SmartLink
+                href={LINKS.qantara}
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-white/40 px-[26px] py-4 text-base font-semibold transition-colors hover:bg-white/10 sm:w-auto"
+              >
+                Qantara at EmpactUs <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </SmartLink>
             </div>
           </div>
