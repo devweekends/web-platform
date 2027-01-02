@@ -310,13 +310,12 @@ export const outcomes = [
   },
 ]
 
-export type Product = { name: string; tag: string; text: string; href: string; demo?: string; repo?: string; soon?: boolean }
+export type Product = { name: string; tag: string; text: string; href: string; demo?: string; repo?: string }
 
 /** The home page cards: our platforms first, then the other tools we give away */
 export const products: Product[] = [
   ...platforms.map(({ name, tag, text, site, demo, homeRepo }) => ({ name, tag, text, href: site, demo, repo: homeRepo })),
   { name: "GoalSlot", tag: "PRODUCTIVITY", text: "Goals on your calendar, deep work on a timer, progress in reports.", href: LINKS.goalslot },
-  { name: "SafeStream", tag: "LEARNING", text: "Ask a question and get the video moments that answer it, filtered by your own rules.", href: "/dwosi#projects", soon: true },
 ]
 
 export type Circle = { name: string; text: string; href: string | null; note?: string }

@@ -96,11 +96,6 @@ export const repositories: Repository[] = [
     dsoc,
     links: [{ label: "Site", href: site }, { label: "Demo", href: demo }, ...repos],
   })),
-  {
-    // SafeStream; repository and Slack channel: content-control-platform
-    slug: "content-control-platform",
-    description: "SafeStream: ask a question and get the video moments that answer it, filtered by your own rules.",
-  },
 ]
 
 export const partnerOffers = [
