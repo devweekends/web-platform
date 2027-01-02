@@ -87,7 +87,7 @@ export const platforms: Platform[] = [
   {
     slug: "codehands-ai",
     name: "Code Hands AI",
-    tag: "AI AGENTS",
+    tag: "AGENTS",
     text: "Build and run AI agents and workflows on your own computer. You approve risky steps.",
     site: "https://codehandsai.com",
     demo: "https://lnkd.in/p/dB5higGk",
