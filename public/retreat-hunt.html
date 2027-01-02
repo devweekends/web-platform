@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brotherhood hunt | Dev Weekends Retreat 2026</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2f4a36">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf4,#141b16);--ink:light-dark(#1f2a22,#edf0e6);--soft:light-dark(#56635a,#aab7ab);--line:light-dark(#d5dbcf,#354238);--panel:light-dark(#e6ebdd,#1e2921);--field:light-dark(#2f4a36,#22382a);--link:light-dark(#2f5f3d,#9fd0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05}h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15}h3{font-size:20px;line-height:1.3;font-weight:600}
+p{max-width:64ch}a{color:var(--link)}.lead{color:var(--soft);margin-top:6px}
+.hero{background:var(--field);color:#f7f7ee}.hero p{margin-top:12px;color:#dbe5d8}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.steps div{background:#f0c04a;color:#23301f;border-radius:9px;padding:20px}
+.steps strong{display:block;font-size:24px;line-height:1.15;font-weight:600;margin-bottom:6px}
+.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.tasks article{background:light-dark(#fff,#1b241d);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:var(--c);aspect-ratio:2}@media(min-width:601px){#c article:nth-child(5) .pic{aspect-ratio:auto;height:170px}}@media(min-width:901px){#c article:nth-child(4) .pic{aspect-ratio:auto;height:170px}}.pic svg,#scene{display:block;width:100%;height:100%}
+#scene{height:clamp(200px,26vw,330px)}.hero.band{padding-bottom:0}.rules{background:#23301f;color:#23301f;padding-block:0 clamp(24px,4vw,44px)}.rules .steps{margin-top:0}
+.txt{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.tasks p{margin-top:5px;font-size:16px}.tasks .need{font-size:14px;color:var(--soft);margin-top:auto;padding-top:12px}
+#a{--c:#2f4a36;--on:#f0c04a}#b{--c:#f0c04a;--on:#23301f}#c{--c:#b5492f;--on:#fff3e2}
+.panel{background:var(--panel)}.panel li{border-color:light-dark(#c3ccba,#3b4a3f)}
+.bar{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.bar span{color:var(--soft)}
+code{display:block;margin-top:10px;padding:10px 12px;border-radius:7px;background:var(--panel);font:600 15px/1.6 ui-monospace,monospace}
+ul{margin:18px 0 0;padding:0;list-style:none}li{border-top:1px solid var(--line);padding:11px 0}li strong{font-weight:600}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{min-height:56px;display:flex;align-items:center;font-weight:600;cursor:pointer}summary::after{content:"Show";margin-left:auto;color:var(--link);font-weight:500}details[open] summary::after{content:"Hide"}
+details ul{margin:0 0 16px}
+:focus-visible{outline:3px solid #f0c04a;outline-offset:2px}
+@media(min-width:901px){#a{grid-template-columns:repeat(6,minmax(0,1fr))}#a article{grid-column:span 2}#a article:nth-child(n+4){grid-column:span 3}#a article:nth-child(n+4) .pic{aspect-ratio:auto;height:170px}#b{grid-template-columns:repeat(4,minmax(0,1fr))}#c{grid-template-columns:repeat(6,minmax(0,1fr))}#c article{grid-column:span 2}#c article:nth-child(n+4){grid-column:span 3}}
+@media(min-width:601px) and (max-width:900px){#a article:last-child,#c article:last-child{grid-column:span 2}#a article:last-child .pic{aspect-ratio:auto;height:170px}}
+@media(max-width:900px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps,.tasks{grid-template-columns:minmax(0,1fr)}.steps{gap:8px}.steps div{padding:14px 16px}.steps strong{font-size:20px;margin-bottom:2px}.tasks{gap:12px}.txt{padding:14px 16px}}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>Brotherhood hunt</h1>
+<p>Teams of 3 or 4 race to finish as many tasks as they can in 60 minutes. Tuesday 29 December.</p>
+</div></header>
+<svg id="scene" viewBox="0 0 1200 310" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Friends around a campfire at a mountain camp at night" style="background:var(--field)"></svg>
+<section class="band rules"><div class="in"><div class="steps">
+<div><strong>1. Pick a task</strong>Teams get the full list and choose any order.</div>
+<div><strong>2. Show the host</strong>Each finished task earns 10 points.</div>
+<div><strong>3. Most points wins</strong>Do at least 1 task from each group.</div>
+</div></div></section>
+<main>
+<section class="band"><div class="in"><div class="bar"><h2>Islamic</h2><span>7 tasks</span></div><div class="tasks" id="a"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="bar"><h2>Physical</h2><span>4 tasks. Swap in any exercise that suits you.</span></div><div class="tasks" id="b"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="bar"><h2>Team</h2><span>5 tasks</span></div><div class="tasks" id="c"></div></div></section>
+<section class="band panel"><div class="in"><h2>Before the hunt</h2><ul>
+<li><strong>Get ready:</strong> 10 water bottles, a blindfold, a ball, a bucket, a compass, paper and pens.</li>
+<li><strong>Print:</strong> the task list and both secret messages.</li>
+<li><strong>Choose:</strong> one host to check tasks and keep score.</li>
+<li><strong>Ask someone knowledgeable</strong> to check the Islamic tasks.</li>
+<li><strong>Plan around salah,</strong> and keep an indoor space ready in case of rain.</li>
+</ul></div></section>
+<section class="band"><div class="in">
+<details><summary>Where the ideas came from</summary><ul>
+<li><a href="/retreat#recreation">Retreat website</a>: the team tasks and the 60-minute hunt. Its other cards can be used as extras.</li>
+<li><a href="https://www.youtube.com/watch?v=trWcbpbzLTs">Kota scavenger hunt video</a>: mixing thinking with physical tasks, and a code that leads to a person.</li>
+<li><a href="https://rockoly.com/scavenger-hunt/">Rockoly</a>: mostly simple riddles, so we didn’t use them.</li>
+</ul></details>
+</div></section>
+</main>
+<script>{
+const T={a:[
+['Surah hunt','Photograph one thing for each surah: Al-Hadid (iron), Al-Qalam (pen) and An-Nur (light).','a phone'],
+['Find the qibla','Point to the qibla without using a phone. Hint: think about where the sun sets.','the host’s compass to check'],
+['Hijrah order','The journey starts in Makkah and ends in Madinah. Put these three in order: Quba, Cave Thawr, Suraqa.',''],
+['Teach a dua','One person teaches a short dua and its meaning. Everyone repeats it.',''],
+['Who am I?','Give another team three clues about a Sahabi. They guess who it is.','another team'],
+['Secret message 1','Easy one. Move every letter back by one, so B becomes A. Then do what the message says.','the printed message','GJOE AFFTIBO CIBJ BOE TBZ TBMBN'],
+['Secret message 2','Harder one. Every letter has moved forward by the same number, but you have to work out the number. Then do what the message says.','the printed message','MPUK GLLZOHU IOHP HUK ALSS OPT AOL ADV XBHSPAPLZ PU ZBYHO HS XHZHZ HFHO ADLUAF ZPE']],
+b:[
+['40 push-ups','Do 40 push-ups or squats as a team. Split them any way you like.',''],
+['Bottle relay','Carry 10 full water bottles from one mark to the other. Everyone carries.','10 bottles and two marks'],
+['Trust walk','Guide a blindfolded teammate for 10 metres using only your voice.','a blindfold and a clear path'],
+['Hit the target','Land 3 throws in a bucket from 3 metres. Keep trying until you do.','a ball and a bucket']],
+c:[
+['Three things in common','Find three things everyone in your team shares. Work and university don’t count.',''],
+['Brotherhood photo','Take a team photo that shows brotherhood without showing any faces.','a phone'],
+['Do a small job','Find something at the venue that needs doing. Ask first, then do it.',''],
+['Say thank you','Write a short note to someone who quietly helps Dev Weekends. Give it to them privately.','paper and a pen'],
+['Message to 2036','Record a short message to the Dev Weekends team of 2036. Everyone says one sentence.','a phone']]};
+// Drawing helpers. People have no faces. Scenes use a 320 x 160 box.
+const D='#23301f',G='#2f4a36',M='#5d8465',L='#a9c29b',Y='#f0c04a',W='#fff3e2',R='#b5492f',S='#d9a477',B='#3f6f8c';
+const man=(x,c,k=1,y=138,cap=D)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-14 0v-32a14 14 0 0 1 28 0v32z" fill="${c}"/><circle cy="-58" r="11" fill="${S}"/><path d="M-11-59a11 11 0 0 1 22 0z" fill="${cap}"/></g>`;
+const land=c=>`<path d="M0 138h320v22H0z" fill="${c}"/>`;
+const palm=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-2 0q4-20 0-40" stroke="#8a5a35" stroke-width="5" fill="none"/><path d="M-2-40q-18-10-24 6 12-6 24-6zM-2-40q18-10 24 6-12-6-24-6zM-2-40q-14-20-24-12 14 2 24 12zM-2-40q14-20 24-12-14 2-24 12z" fill="${M}"/></g>`;
+const bottle=(x,y,c=B)=>`<g transform="translate(${x} ${y})"><path d="M-5-44h10v8l6 8v28h-22v-28l6-8z" fill="#cfe4ea"/><path d="M-11-20h22V0h-22z" fill="${c}"/><path d="M-6-50h12v7H-6z" fill="${R}"/></g>`;
+const plank=(x,y,c)=>`<g transform="translate(${x} ${y})" fill="none" stroke-linecap="round"><path d="M-42-6L22-30" stroke="${D}" stroke-width="11"/><path d="M-6-20L24-31" stroke="${c}" stroke-width="17"/><path d="M24-30V-3" stroke="${S}" stroke-width="7"/><circle cx="43" cy="-39" r="10" fill="${S}"/><path d="M33-41a10 10 0 0 1 20 0z" fill="${D}"/></g>`;
+const hand=`<g fill="${S}"><rect x="-26" y="-62" width="12" height="46" rx="6"/><rect x="-13" y="-72" width="12" height="54" rx="6"/><rect y="-70" width="12" height="54" rx="6"/><rect x="13" y="-58" width="11" height="42" rx="5.500"/><path d="M-26-30h50v28q0 22-20 22h-10q-20 0-20-22z"/><path d="M-20 14h36v40h-36z" fill="${W}"/></g>`;
+const flag=(x,c)=>`<path d="M${x} 138V78" stroke="${D}" stroke-width="4"/><path d="M${x} 78l28 10-28 10z" fill="${c}"/>`;
+const I={
+'Surah hunt':`<circle cx="160" cy="76" r="62" fill="#3f6048"/>${land(M)}<g transform="translate(72 96)"><path d="M0-34l30 17v34L0 34l-30-17v-34z" fill="#b9c4c2"/><path d="M0-34l30 17L0 0l-30-17z" fill="#dce4e2"/><circle r="13" fill="${G}"/></g><g transform="translate(160 138)"><path d="M-9-92a9 9 0 0 1 18 0" fill="none" stroke="${Y}" stroke-width="4"/><path d="M-22-78L0-96l22 18z" fill="${Y}"/><path d="M-20-78h40l4 66h-48z" fill="#ffe9a8"/><path d="M0-24q-14-12 0-36 14 24 0 36z" fill="${R}"/><path d="M-28-12h56V0h-56z" fill="${Y}"/><path d="M0-78v18M-20-78l-3 66M20-78l3 66" stroke="#c4932a" stroke-width="3"/></g><g transform="translate(246 92) rotate(28)"><path d="M-9-52H9v76H-9z" fill="${R}"/><path d="M-9 24H9L0 46z" fill="${W}"/><path d="M-3 38h6L0 46z" fill="${D}"/><path d="M-9-42H9v7H-9z" fill="${Y}"/></g>`,
+'Find the qibla':`<path d="M0 0h320v160H0z" fill="#e58a4a"/><path d="M0 0h320v50H0z" fill="#c8623f"/><circle cx="214" cy="112" r="50" fill="${Y}"/><path d="M0 116q80-26 160-4t160-8v56H0z" fill="${G}"/><path d="M0 138q120-18 320 0v22H0z" fill="${D}"/>${man(84,W,1.05,144,Y)}<path d="M94 102l34-10" stroke="${S}" stroke-width="8" stroke-linecap="round"/><path d="M144 88h34m-10-9l11 9-11 9" stroke="${W}" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="none"/>`,
+'Hijrah order':`<path d="M0 0h320v160H0z" fill="#26405a"/><path d="M268 22a17 17 0 1 0 12 29 20 20 0 0 1-12-29z" fill="${Y}"/><path d="M34 26h3M96 18h3M180 30h3M222 16h3M140 50h3" stroke="${W}" stroke-width="3" stroke-linecap="round"/><path d="M0 138L62 54l30 36 18-20 58 68z" fill="#8c6a4a"/><path d="M62 54l30 36-20 48H0z" fill="#74563c"/><path d="M58 138q0-28 17-28t17 28z" fill="${D}"/><path d="M0 134q90-16 180-2t140-8v36H0z" fill="#d9a860"/><path d="M84 146q50-20 92-4t82-8" stroke="${W}" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round" fill="none"/>${palm(246,132,1)}${palm(304,136,.8)}<path d="M262 106h30v28h-30z" fill="${W}"/><path d="M272 134v-13a5 5 0 0 1 10 0v13z" fill="${G}"/>`,
+'Teach a dua':`<circle cx="160" cy="84" r="88" fill="#3f6048"/><circle cx="160" cy="84" r="58" fill="#55795d"/><path d="M160 12v18M118 22l8 16M202 22l-8 16" stroke="${Y}" stroke-width="5" stroke-linecap="round"/><g transform="translate(126 116) rotate(-10)">${hand}</g><g transform="translate(194 116) scale(-1 1) rotate(-10)">${hand}</g>`,
+'Who am I?':`<circle cx="160" cy="80" r="84" fill="#3f6048"/><g transform="rotate(-14 90 90)"><rect x="60" y="38" width="66" height="92" rx="8" fill="${L}"/><path d="M74 62h38M74 76h38M74 90h24" stroke="${G}" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(14 230 90)"><rect x="194" y="38" width="66" height="92" rx="8" fill="${L}"/><path d="M208 62h38M208 76h38M208 90h24" stroke="${G}" stroke-width="5" stroke-linecap="round"/></g><rect x="120" y="22" width="80" height="112" rx="9" fill="${W}"/><path d="M142 66a18 18 0 1 1 27 15.500c-6 4-9 7-9 13" stroke="${R}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="160" cy="111" r="6" fill="${R}"/>`,
+'Secret message 1':`<circle cx="160" cy="80" r="84" fill="#3f6048"/><path d="M62 34h170v92H62z" fill="${W}"/><path d="M62 126a10 10 0 0 0 0-20h-6v20zM232 34a10 10 0 0 0 0 20h8V34z" fill="#e3cfa9"/><g font-family="ui-monospace,monospace" font-weight="700" font-size="38" text-anchor="middle"><text x="102" y="92" fill="${R}">B</text><text x="194" y="92" fill="${G}">A</text></g><path d="M124 79h42m-11-9l11 9-11 9" stroke="${D}" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="translate(250 112)"><path d="M-14-14v-12a14 14 0 0 1 28 0v12" fill="none" stroke="#dce4e2" stroke-width="7"/><rect x="-23" y="-15" width="46" height="38" rx="7" fill="${Y}"/><circle cy="1" r="5" fill="${D}"/><path d="M0 2v10" stroke="${D}" stroke-width="5" stroke-linecap="round"/></g>`,
+'Secret message 2':`<circle cx="160" cy="80" r="84" fill="#3f6048"/><circle cx="160" cy="80" r="72" fill="${W}"/><g font-family="ui-monospace,monospace" font-weight="700" font-size="18" text-anchor="middle" fill="${G}"><text x="160" y="30">A</text><text x="188" y="38">B</text><text x="208" y="58">C</text><text x="216" y="86">D</text><text x="208" y="114">E</text><text x="188" y="134">F</text><text x="160" y="142">G</text><text x="132" y="134">H</text><text x="112" y="114">I</text><text x="104" y="86">J</text><text x="112" y="58">K</text><text x="132" y="38">L</text></g><circle cx="160" cy="80" r="40" fill="${Y}"/><path d="M160 32l8 14h-16z" fill="${R}"/><path d="M149 72a11.500 11.500 0 1 1 17 10c-4 2.500-6 4.500-6 8" stroke="${D}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="160" cy="102" r="4.500" fill="${D}"/>`,
+'40 push-ups':`<circle cx="250" cy="46" r="24" fill="${W}"/><path d="M0 120q90-34 180-10t140-12v62H0z" fill="#d9a433"/>${land(M)}${plank(92,142,R)}${plank(224,142,G)}`,
+'Bottle relay':`<path d="M0 116q100-30 320-4v48H0z" fill="#d9a433"/>${land(M)}${flag(28,R)}${flag(276,G)}${man(140,R,1.08)}<path d="M150 100l30 4" stroke="${S}" stroke-width="8" stroke-linecap="round"/>${bottle(190,126)}${bottle(66,140)}${bottle(92,140)}${bottle(242,140)}<path d="M96 80h18M90 94h18" stroke="${W}" stroke-width="4" stroke-linecap="round"/>`,
+'Trust walk':`<path d="M0 118q120-26 320 0v42H0z" fill="#d9a433"/>${land(M)}<path d="M132 149h140" stroke="${W}" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/>${man(206,B,1.1)}<path d="M192 72h28v9h-28zM192 74l-13-5v12z" fill="${W}"/><path d="M216 100l28-3" stroke="${S}" stroke-width="8" stroke-linecap="round"/>${man(76,R,1.1)}<path d="M102 62q8 12 0 24M114 54q14 20 0 40M126 46q20 28 0 56" stroke="${D}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+'Hit the target':`<path d="M0 118q120-26 320 0v42H0z" fill="#d9a433"/>${land(M)}${man(62,G,1.1)}<path d="M72 98l20-26" stroke="${S}" stroke-width="8" stroke-linecap="round"/><path d="M104 58q64-56 122 14" stroke="${D}" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/><circle cx="190" cy="36" r="13" fill="${R}"/><path d="M180 28q10 8 20 16" stroke="${W}" stroke-width="3" fill="none"/><path d="M208 88h64l-10 56h-44z" fill="${B}"/><ellipse cx="240" cy="88" rx="32" ry="8" fill="${D}"/><path d="M212 108h56l-2 10h-52z" fill="${W}"/>`,
+'Three things in common':`<g opacity=".55"><circle cx="118" cy="70" r="54" fill="${Y}"/><circle cx="202" cy="70" r="54" fill="#e98b5d"/></g><circle cx="160" cy="70" r="26" fill="${W}"/><path d="M160 56l4 10 11 .5-8.500 7 3 10.500-9.500-6-9.500 6 3-10.500-8.500-7 11-.5z" fill="${R}"/><path d="M0 146h320v14H0z" fill="#7d2f1e"/>${man(84,W,1,150)}${man(160,G,.85,152,Y)}${man(236,B,1,150)}`,
+'Brotherhood photo':`<path d="M0 0h320v160H0z" fill="#d97a4a"/><circle cx="160" cy="84" r="46" fill="${Y}"/><path d="M0 128q80-40 160-14t160-10v56H0z" fill="#7d2f1e"/>${['112','160','208'].map((x,i)=>`<g transform="translate(${x} 150)"><path d="M-17 0v-36a17 17 0 0 1 34 0V0z" fill="${[G,W,B][i]}"/><circle cy="-66" r="13" fill="${D}"/></g>`).join('')}<path d="M112 106h48M160 106h48" stroke="${D}" stroke-width="9" stroke-linecap="round" opacity=".85"/><path d="M64 44V22h26M230 22h26v22M64 126v22h26M230 148h26v-22" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+'Do a small job':`<circle cx="160" cy="80" r="84" fill="#c65b3e"/><path d="M0 138h320v22H0z" fill="#7d2f1e"/><g transform="translate(150 140) rotate(18)"><path d="M-4-126h8v84h-8z" fill="#e0b26d"/><path d="M-22-44h44l8 44h-60z" fill="${Y}"/><path d="M-22-44h44v9h-44z" fill="${G}"/><path d="M-12-30l-4 28M0-30V-2M12-30l4 28" stroke="#c4932a" stroke-width="3"/></g><path d="M212 90h56l-8 54h-40z" fill="${B}"/><path d="M212 92q28-48 56 0" fill="none" stroke="${W}" stroke-width="4"/><ellipse cx="240" cy="90" rx="28" ry="7" fill="#cfe4ea"/><circle cx="226" cy="82" r="8" fill="${W}"/><circle cx="242" cy="79" r="11" fill="${W}"/><circle cx="256" cy="84" r="6" fill="${W}"/><path d="M50 140q4-18 22-16-2 16-22 16zM80 146q2-14 18-14 0 14-18 14z" fill="${Y}"/>`,
+'Say thank you':`<circle cx="160" cy="80" r="84" fill="#c65b3e"/><path d="M84 70l76-54 76 54v76H84z" fill="#e3cfa9"/><path d="M104 30h112v90H104z" fill="${W}"/><path d="M160 80c-28-18-22-38-9-38 6 0 9 5 9 8 0-3 3-8 9-8 13 0 19 20-9 38z" fill="${R}"/><path d="M84 70l76 48 76-48v76H84z" fill="${Y}"/><path d="M84 146l62-38M236 146l-62-38" stroke="#c4932a" stroke-width="4"/>`,
+'Message to 2036':`<circle cx="160" cy="80" r="84" fill="#c65b3e"/><path d="M62 60v40M80 44v72M98 62v36M222 62v36M240 44v72M258 60v40" stroke="${Y}" stroke-width="8" stroke-linecap="round"/><rect x="116" y="10" width="88" height="142" rx="13" fill="${D}"/><rect x="123" y="22" width="74" height="116" rx="5" fill="${W}"/><text x="160" y="66" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="700" font-size="27" fill="${G}">2036</text><circle cx="160" cy="104" r="19" fill="${R}"/><circle cx="160" cy="104" r="8" fill="${W}"/>`};
+document.getElementById('scene').innerHTML=`<circle cx="818" cy="62" r="32" fill="${Y}"/><circle cx="832" cy="54" r="28" fill="${G}"/><path d="M330 40h3M440 84h3M520 28h3M640 50h3M720 90h3M930 44h3M1040 88h3M180 72h3M90 34h3M1120 36h3" stroke="${W}" stroke-width="4" stroke-linecap="round"/><path d="M0 210L150 96l110 90 120-116 150 124 110-84 140 96 130-122 140 112 150-90v204H0z" fill="#41644a"/><path d="M0 240q170-74 380-22t410-18 410 10v100H0z" fill="#55795d"/><path d="M0 268q300-34 600-8t600-6v66H0z" fill="${D}"/>${[60,110,1070,1130,1010].map((x,i)=>`<path d="M${x} 270v-${70+i*6}l-24 58h48z" fill="#1d3324"/><path d="M${x} ${200-i*6}l24 70h-48z" fill="#1d3324"/>`).join('')}<path d="M330 276l74-104 74 104z" fill="${R}"/><path d="M404 172l74 104h-46z" fill="#8c3521"/><path d="M404 204l24 72h-48z" fill="${Y}"/><path d="M760 276l62-86 62 86z" fill="${W}"/><path d="M822 190l62 86h-38z" fill="#d9c9a8"/><path d="M822 218l19 58h-38z" fill="${G}"/><circle cx="610" cy="256" r="62" fill="${Y}" opacity=".16"/><path d="M610 276q-34-22-8-56 2 12 10 14 0-24 16-34-4 22 10 34 14 26-8 42z" fill="#e5763a"/><path d="M611 276q-16-14 0-32 18 18 6 32z" fill="${Y}"/><path d="M580 282l62-10M580 272l62 10" stroke="#8a5a35" stroke-width="8" stroke-linecap="round"/>${man(520,Y,1,292)}${man(560,B,.92,296)}${man(666,W,.92,296,R)}${man(706,M,1,292)}`;
+for(const k in T)document.getElementById(k).innerHTML=T[k].map(([n,d,q,x])=>`<article><div class="pic"><svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${I[n]}</svg></div><div class="txt"><h3>${n}</h3><p>${d}</p>${x?`<code>${x}</code>`:''}${q?`<p class="need">You need ${q}</p>`:''}</div></article>`).join('');
+}</script></body></html>
