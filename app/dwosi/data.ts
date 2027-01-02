@@ -1,3 +1,5 @@
+import { platforms } from "@/components/home/data"
+
 /** Open issues across the public DWOSI repositories (not the website's own issues). */
 const OPEN_ISSUES_QUERY = [
   "is:issue",
@@ -87,38 +89,13 @@ export interface Repository {
 }
 
 export const repositories: Repository[] = [
-  {
-    // Repository devweekends/Buildment is private for now
-    slug: "edorax",
-    href: "https://edorax.com",
-    description: "Learn engineering by building projects, with several variants per course.",
-  },
-  {
-    slug: "pathment",
-    description: "Mentor-guided training for organizations, with task workflows and progress tracking.",
-    href: "https://github.com/pathment/pathment",
-    dsoc: true,
-  },
-  {
-    // Community Cloud, built as Meshly
-    slug: "meshly",
-    description: "Our community cloud: share a laptop's spare CPU and memory, or deploy a container and get a public URL.",
-    links: [
-      { label: "Control plane", href: "https://github.com/devweekends/meshly-control-plane" },
-      { label: "Agent", href: "https://github.com/devweekends/meshly-agent" },
-      { label: "Frontend", href: "https://github.com/devweekends/meshly-frontend" },
-    ],
-  },
-  {
-    slug: "inroad",
-    description: "Finds companies that fit you and drafts a note to the person who can hire you.",
-    href: "https://inroad-web.vercel.app/",
-  },
-  {
-    slug: "codehands-ai",
-    description: "A local-first coding agent that plans, implements, tests in a sandbox and hands you a change to approve.",
-    href: "https://github.com/ZeeshanAdilButt/codehands-ai",
-  },
+  // Our platforms, from the list the home page uses
+  ...platforms.map(({ slug, text, site, demo, repos = [], dsoc }) => ({
+    slug,
+    description: text,
+    dsoc,
+    links: [{ label: "Site", href: site }, { label: "Demo", href: demo }, ...repos],
+  })),
   {
     // SafeStream; repository and Slack channel: content-control-platform
     slug: "content-control-platform",

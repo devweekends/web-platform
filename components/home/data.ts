@@ -11,8 +11,6 @@ export const LINKS = {
   instagram: "https://www.instagram.com/devweekends",
   facebook: "https://www.facebook.com/DevWeekends/",
   resources: "https://resources.devweekends.com",
-  pathment: "https://pathment.me/",
-  inroad: "https://inroad-web.vercel.app/",
   goalslot: "https://www.goalslot.io/",
   qantara: "https://empactus.org.uk/qantara-the-palestinian-ai-fellowship/",
   email: "info@devweekends.com",
@@ -32,10 +30,88 @@ export const LINKS = {
   gsocPost: "/blog/gsoc",
   lfxPost: "/blog/lfx-mentorship-2026-talha-amjad",
   sessions: "/sessions",
-  meshly: "https://github.com/devweekends/meshly-control-plane",
   mentorshipSeats: "/blog/500-mentorship-seats",
-  edorax: "https://edorax.com",
 }
+
+export type Platform = {
+  /** Used as the card label on DWOSI */
+  slug: string
+  name: string
+  tag: string
+  text: string
+  site: string
+  demo: string
+  /** Public repositories, listed on the DWOSI card */
+  repos?: { label: string; href: string }[]
+  /** The one platform whose home card also links its code */
+  homeRepo?: string
+  /** Part of the DSOC 2026 cohort */
+  dsoc?: boolean
+}
+
+/**
+ * The six platforms we launched in 2026, in display order. The home page cards,
+ * the footer and the DWOSI project cards all read this list.
+ */
+export const platforms: Platform[] = [
+  {
+    slug: "edorax",
+    name: "Edorax",
+    tag: "PLATFORM",
+    text: "Courses you read, play, hear and prove, plus visual, guided and terminal labs.",
+    site: "https://edorax.com",
+    demo: "https://www.linkedin.com/feed/update/urn:li:activity:7544799066178658305/",
+  },
+  {
+    slug: "meshly",
+    name: "Meshly Cloud",
+    tag: "FREE COMPUTE",
+    text: "Deploy your apps on community hardware. Share yours and earn credits.",
+    site: "https://meshlycloud.com",
+    demo: "https://lnkd.in/p/db9TmYzz",
+    repos: [
+      { label: "Control plane", href: "https://github.com/devweekends/meshly-control-plane" },
+      { label: "Agent", href: "https://github.com/devweekends/meshly-agent" },
+      { label: "Frontend", href: "https://github.com/devweekends/meshly-frontend" },
+    ],
+    homeRepo: "https://github.com/devweekends/meshly-control-plane",
+  },
+  {
+    slug: "introlee",
+    name: "Introlee",
+    tag: "CAREERS",
+    text: "Paste your website. We find companies that need it now and help you write to them.",
+    site: "https://introlee.com",
+    demo: "https://www.linkedin.com/posts/introlee_jobsearch-founders-networking-activity-7544822161505583104-Hl61",
+  },
+  {
+    slug: "codehands-ai",
+    name: "Code Hands AI",
+    tag: "AI AGENTS",
+    text: "Build and run AI agents and workflows on your own computer. You approve risky steps.",
+    site: "https://codehandsai.com",
+    demo: "https://lnkd.in/p/dB5higGk",
+    repos: [{ label: "Repository", href: "https://github.com/ZeeshanAdilButt/codehands-ai" }],
+  },
+  {
+    slug: "khayrpath",
+    name: "KhayrPath",
+    tag: "LEARNING",
+    text: "Hand-picked videos for Deen, Tech and Study, each one reviewed before it's added.",
+    site: "https://khayrpath.com",
+    demo: "https://www.linkedin.com/feed/update/urn:li:activity:7544779544839344128/",
+  },
+  {
+    slug: "pathment",
+    name: "Pathment",
+    tag: "PLATFORM",
+    text: "One workspace for mentorship programs, from the application form to the certificate.",
+    site: "https://pathment.me",
+    demo: "https://www.linkedin.com/feed/update/urn:li:activity:7544829737945432064",
+    repos: [{ label: "Repository", href: "https://github.com/pathment/pathment" }],
+    dsoc: true,
+  },
+]
 
 export const mailto = (subject: string) => `mailto:${LINKS.email}?subject=${encodeURIComponent(subject)}`
 
@@ -234,12 +310,11 @@ export const outcomes = [
   },
 ]
 
-/** Products not live yet link to the DWOSI project list and keep a Coming soon tag */
-export const products: { name: string; tag: string; text: string; href: string; soon?: boolean }[] = [
-  { name: "Pathment", tag: "PLATFORM", text: "Runs our fellowships: clans, mentors, tasks and progress tracking.", href: LINKS.pathment },
-  { name: "Edorax", tag: "PLATFORM", text: "Our courses, MindMaster included, are coming here. Learn engineering by building.", href: LINKS.edorax },
-  { name: "Meshly Cloud", tag: "FREE COMPUTE", text: "Our community cloud: share a laptop's spare CPU and memory, or deploy a container and get a public URL.", href: LINKS.meshly },
-  { name: "Inroad", tag: "CAREERS", text: "Finds companies that fit you and drafts a note to the person who can hire you.", href: LINKS.inroad },
+export type Product = { name: string; tag: string; text: string; href: string; demo?: string; repo?: string; soon?: boolean }
+
+/** The home page cards: our platforms first, then the other tools we give away */
+export const products: Product[] = [
+  ...platforms.map(({ name, tag, text, site, demo, homeRepo }) => ({ name, tag, text, href: site, demo, repo: homeRepo })),
   { name: "GoalSlot", tag: "PRODUCTIVITY", text: "Goals on your calendar, deep work on a timer, progress in reports.", href: LINKS.goalslot },
   { name: "SafeStream", tag: "LEARNING", text: "Ask a question and get the video moments that answer it, filtered by your own rules.", href: "/dwosi#projects", soon: true },
 ]
@@ -407,8 +482,7 @@ export const footerColumns = [
   {
     title: "Platforms",
     links: [
-      { label: "Pathment", href: LINKS.pathment },
-      { label: "Meshly Cloud", href: LINKS.meshly },
+      ...platforms.map((platform) => ({ label: platform.name, href: platform.site })),
       { label: "All products", href: LINKS.dwosi },
     ],
   },

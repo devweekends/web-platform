@@ -27,10 +27,10 @@ export function Products() {
         <div className="mt-10">
           <Slider label="Products" itemClassName="w-[270px]">
           {products.map((product) => (
-            <div key={product.name} className="w-full rounded-[20px] border border-[#E6E6E6]">
+            <div key={product.name} className="flex w-full flex-col rounded-[20px] border border-[#E6E6E6]">
               <SmartLink
                 href={product.href}
-                className="flex h-full min-h-[170px] flex-col gap-1.5 rounded-[20px] p-6 hover:bg-[#FAFAFA]"
+                className="flex min-h-[170px] flex-1 flex-col gap-1.5 rounded-[20px] p-6 hover:bg-[#FAFAFA]"
               >
                 <span className="flex items-center justify-between gap-3">
                   <span className="text-lg font-semibold">{product.name}</span>
@@ -40,6 +40,26 @@ export function Products() {
                 </span>
                 <span className="text-sm leading-[1.55] text-[#5C5C5C]">{product.text}</span>
               </SmartLink>
+              {product.demo && (
+                <div className="flex gap-5 border-t border-[#E6E6E6] px-6 text-sm font-semibold">
+                  <SmartLink
+                    href={product.demo}
+                    aria-label={`Watch the ${product.name} demo`}
+                    className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                  >
+                    Watch demo
+                  </SmartLink>
+                  {product.repo && (
+                    <SmartLink
+                      href={product.repo}
+                      aria-label={`${product.name} repository`}
+                      className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                    >
+                      Repository
+                    </SmartLink>
+                  )}
+                </div>
+              )}
             </div>
           ))}
           </Slider>
